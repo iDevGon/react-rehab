@@ -1,4 +1,4 @@
-import type { File, Task, Test } from "@vitest/runner";
+import type { File, Task, Test } from "vitest";
 import type { Reporter } from "vitest/reporters";
 
 export type MissionReportState = "pass" | "fail" | "skip";
