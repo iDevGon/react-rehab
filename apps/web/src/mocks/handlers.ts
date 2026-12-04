@@ -22,6 +22,22 @@ const profile: ProfileResponse = {
 };
 
 export const handlers = [
+  http.get("/api/search", ({ request }) => {
+    const query =
+      new URL(request.url).searchParams.get("q")?.trim().toLowerCase() ?? "";
+    const projects = [
+      "Deck Builder",
+      "Route Planner",
+      "Invoice Studio",
+      "Recipe Index",
+      "Launch Checklist"
+    ];
+    return HttpResponse.json(
+      query
+        ? projects.filter((project) => project.toLowerCase().includes(query))
+        : []
+    );
+  }),
   http.get("/api/profile", async ({ request }) => {
     const url = new URL(request.url);
 
