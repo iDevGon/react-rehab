@@ -17,10 +17,9 @@ date input, a checkbox, field-level errors, and duplicate detection.
 
 Implement a contact invitation modal.
 
-The starter has an `Add contact` button, a dialog surface, basic name and email
-fields, and a saved contacts list. Expand that form into a complete invitation
-flow with role, start date, invitation consent, validation, and saved contact
-rendering.
+The starter has only an inactive `Add contact` button and an empty contacts list.
+Implement modal opening and closing, all form fields, validation, and saved
+contact rendering to complete the invitation flow.
 
 ## Required Fields
 

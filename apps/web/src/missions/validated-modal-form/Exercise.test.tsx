@@ -30,6 +30,8 @@ describe("validated-modal-form mission", () => {
     render(<Exercise />);
 
     await user.click(screen.getByRole("button", { name: /add contact/i }));
+    expect(screen.getByRole("dialog", { name: /new contact/i })).toBeInTheDocument();
+
     await user.keyboard("{Escape}");
 
     expect(screen.queryByRole("dialog", { name: /new contact/i })).not.toBeInTheDocument();
