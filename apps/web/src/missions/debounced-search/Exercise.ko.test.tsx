@@ -5,7 +5,9 @@ import Exercise from "./Exercise";
 beforeEach(() => {
   vi.useFakeTimers();
   vi.spyOn(globalThis, "fetch").mockImplementation(async (url) => {
-    const query = new URL(String(url), "http://localhost").searchParams.get("q");
+    const query = new URL(String(url), "http://localhost").searchParams.get(
+      "q"
+    );
     return new Response(JSON.stringify([query]));
   });
 });
@@ -14,7 +16,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-test("waits 300 ms after the last keystroke and displays the latest results", async () => {
+test("마지막 입력 300ms 후 요청하고 최신 결과를 표시한다", async () => {
   render(<Exercise />);
   const input = screen.getByRole("searchbox");
   fireEvent.change(input, { target: { value: "d" } });
@@ -25,11 +27,15 @@ test("waits 300 ms after the last keystroke and displays the latest results", as
   expect(fetch).not.toHaveBeenCalled();
   await act(() => vi.advanceTimersByTimeAsync(1));
   expect(fetch).toHaveBeenCalledTimes(1);
-  expect(screen.getByRole("list", { name: "Results" })).toHaveTextContent("deck");
-  expect(screen.getByLabelText("Request count")).toHaveTextContent(/^1$/);
+  expect(
+    screen.getByRole("list", { name: /^(?:Results|검색 결과)$/i })
+  ).toHaveTextContent("deck");
+  expect(
+    screen.getByLabelText(/^(?:Request count|요청 횟수)$/i)
+  ).toHaveTextContent(/^1$/);
 });
 
-test("clearing or unmounting cancels scheduled requests", async () => {
+test("입력 삭제 또는 언마운트 시 예약 요청을 취소한다", async () => {
   const { unmount } = render(<Exercise />);
   const input = screen.getByRole("searchbox");
   fireEvent.change(input, { target: { value: "deck" } });
@@ -42,10 +48,13 @@ test("clearing or unmounting cancels scheduled requests", async () => {
   expect(fetch).not.toHaveBeenCalled();
 });
 
-test("ignores an older response arriving after the latest response", async () => {
+test("최신 응답 이후 도착한 오래된 응답을 무시한다", async () => {
   let resolveOld: (response: Response) => void = () => {};
-  vi.mocked(fetch).mockImplementationOnce(() =>
-    new Promise<Response>((resolve) => { resolveOld = resolve; })
+  vi.mocked(fetch).mockImplementationOnce(
+    () =>
+      new Promise<Response>((resolve) => {
+        resolveOld = resolve;
+      })
   );
   render(<Exercise />);
   const input = screen.getByRole("searchbox");
@@ -54,6 +63,10 @@ test("ignores an older response arriving after the latest response", async () =>
   fireEvent.change(input, { target: { value: "route" } });
   await act(() => vi.advanceTimersByTimeAsync(300));
   await act(async () => resolveOld(new Response(JSON.stringify(["deck"]))));
-  expect(screen.getByRole("list", { name: "Results" })).toHaveTextContent("route");
-  expect(screen.getByRole("list", { name: "Results" })).not.toHaveTextContent("deck");
+  expect(
+    screen.getByRole("list", { name: /^(?:Results|검색 결과)$/i })
+  ).toHaveTextContent("route");
+  expect(
+    screen.getByRole("list", { name: /^(?:Results|검색 결과)$/i })
+  ).not.toHaveTextContent("deck");
 });

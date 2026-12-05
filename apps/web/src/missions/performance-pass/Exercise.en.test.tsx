@@ -24,6 +24,8 @@ describe("performance-pass mission", () => {
 
     await user.click(screen.getByRole("button", { name: /toggle density/i }));
 
-    expect(screen.getByLabelText(/calculation runs/i)).toHaveTextContent(initialRuns ?? "");
+    expect(screen.getByLabelText(/calculation runs/i)).toHaveTextContent(
+      initialRuns ?? ""
+    );
   });
 });

@@ -41,7 +41,7 @@ Open the URL printed by Vite, usually `http://localhost:5173`.
 ## Monorepo Structure
 
 - `apps/web` contains the Vite React practice app.
-- `packages/missions` contains the default English mission content and Korean
+- `packages/missions` contains the default Korean mission content and English
   translations used by the app.
 - `docs/missions/en` contains detailed English mission requirements.
 - `docs/missions/ko` contains detailed Korean mission requirements.
@@ -50,18 +50,17 @@ Open the URL printed by Vite, usually `http://localhost:5173`.
 - `docs/missions/ko/common-requirements.md` contains the Korean version.
 - `.agents` contains the shared evaluator instructions for AI agents.
 
-The app opens in English by default. Use the language switcher in the sidebar to
-view the Korean version.
+The app opens in Korean by default. Switch to English in the sidebar. Mission URLs, language preference and completion progress survive reloads.
 
 ## Work A Mission
 
 1. Open the app.
 2. Pick a mission.
-3. Read the requirements and verification checklist.
+3. Read the target screen, requirements and verification checklist.
 4. Edit the mission's `Exercise.tsx` by hand.
 5. Run the mission test command shown in the app.
 6. Verify the behavior in the browser.
-7. Mark the mission reviewed to unlock the retrospective.
+7. Mark the mission complete (or undo completion).
 
 The full test suite intentionally fails at first because the mission starters
 are incomplete. That is the point of the project. Run the mission-specific test
@@ -92,3 +91,5 @@ test files while solving a mission.
 AI agents should evaluate attempts, not solve missions by default. Shared
 evaluator instructions live in `.agents/AGENTS.md`, and the reusable skill lives
 in `.agents/skills/rehab-eval/SKILL.md`.
+
+Use `$rehab-eval 2` for Korean grading or `$rehab-eval 2 en` for English. Run all tests with `pnpm test`, or mission suites by language with `pnpm test:ko` / `pnpm test:en`.

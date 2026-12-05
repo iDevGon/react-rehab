@@ -1,37 +1,47 @@
 # Mission 09: Animation Frame
 
+![Target screen](../../../apps/web/public/mission-previews/en/animation-frame.svg)
+
+The wireframe illustrates behavior; visual styling is up to you.
+
 [Common requirements](./common-requirements.md)
 
-## Purpose
+## Goal
 
-Batch drag preview updates using requestAnimationFrame.
+Improve the starter that updates coordinates on every pointer move. Coalesce multiple movements into a single frame.
 
-## Target file
+**Target file:** `apps/web/src/missions/animation-frame/Exercise.tsx`
 
-`apps/web/src/missions/animation-frame/Exercise.tsx`
+## Required behavior
 
-## Starter behavior
-
-The starter immediately commits every pointer move. Keep drag coordinates relative to the original grab position. On release, keep the latest drag position even if a frame is still pending. On pointer cancel, discard any uncommitted movement and retain the last committed position.
-
-## Requirements
-
-- Track pointer movement only during a drag; keep the latest coordinates.
+- Track relative coordinates from the starting point only while dragging.
 - Commit the latest coordinates at most once per animation frame using requestAnimationFrame.
-- Preserve the final position on release and cancel pending frames on cancel or unmount.
+- Keep the final drag position on release, even before a scheduled frame runs.
+- Discard uncommitted movement on pointer cancel; cancel scheduled frames on cancellation or unmount.
+- Keep the actual update count.
 
-## Manual verification
+## UI labels and test contract
 
-- Drag quickly and observe the preview and update count.
-- Release the pointer and check that subsequent movement does not change the position.
+Use the English labels below so the tests can find controls and messages. Preserve fixture data and option values.
 
-## Retrospective
+- `Drag surface`
+- `Position`
+- `Update count`
 
-- How does frame scheduling differ from fixed timer throttling?
-- Why store pending coordinates separately from rendered state?
+## Verify manually
 
-## Test
+1. Drag rapidly: at most one update per frame, using the latest coordinates.
+2. Release before a frame fires: the final position is preserved.
+3. Cancel discards pending movement; subsequent pointer moves after release do not change position.
+
+## Constraints
+
+- Preserve coordinates relative to the initial grab and count actual updates.
+
+## Run tests
 
 ```bash
-pnpm --filter @react-rehab/web test src/missions/animation-frame/Exercise.test.tsx
+pnpm --filter @react-rehab/web test src/missions/animation-frame/Exercise.en.test.tsx
 ```
+
+Mark complete when requirements, tests and manual checks are satisfied. AI evaluation: `$rehab-eval 9 en`.

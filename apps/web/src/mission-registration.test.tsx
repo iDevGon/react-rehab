@@ -1,7 +1,12 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { expect, test } from "vitest";
+import { beforeEach, expect, test } from "vitest";
 import App from "./App";
+
+beforeEach(() => {
+  localStorage.clear();
+  history.replaceState(null, "", "/");
+});
 
 test.each([
   ["Debounced Search", "디바운스 검색"],
@@ -11,8 +16,9 @@ test.each([
 ])("opens %s in both languages", async (english, korean) => {
   const user = userEvent.setup();
   render(<App />);
-  await user.click(screen.getByRole("button", { name: new RegExp(english) }));
+  await user.click(screen.getByRole("button", { name: "English" }));
+  await user.click(screen.getByRole("link", { name: new RegExp(english) }));
   expect(screen.getByRole("heading", { name: english })).toBeInTheDocument();
-  await user.click(screen.getByRole("button", { name: /Korean/i }));
+  await user.click(screen.getByRole("button", { name: "한국어" }));
   expect(screen.getByRole("heading", { name: korean })).toBeInTheDocument();
 });

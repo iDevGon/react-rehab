@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="255" viewBox="0 0 760 255" role="img"><title>여행용 상품 목록</title>
+<rect x="0" y="0" width="760" height="255" rx="14" fill="#e9eff3" stroke="none"/>
+<rect x="16" y="16" width="728" height="223" rx="12" fill="#fff" stroke="#ccd9e3"/>
+<text x="36" y="49" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="22" fill="#19364c" font-weight="700">여행용 상품 목록</text>
+<path d="M36 65 L724 65" fill="none" stroke="#dce4eb" stroke-width="1.5"/>
+<text x="36" y="89" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="13" fill="#476174" font-weight="700">상품 검색</text>
+<rect x="36" y="96" width="335" height="37" rx="7" fill="#fff" stroke="#bdcbd6"/>
+<text x="48" y="120" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="14" fill="#294253" font-weight="400">mug</text>
+<text x="385" y="89" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="13" fill="#476174" font-weight="700">카테고리</text>
+<rect x="385" y="96" width="339" height="37" rx="7" fill="#fff" stroke="#bdcbd6"/>
+<text x="397" y="120" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="14" fill="#294253" font-weight="400">전체 카테고리  ▾</text>
+<rect x="36" y="151" width="688" height="58" rx="7" fill="#f3f8fa" stroke="#d5e1e7"/>
+<text x="52" y="177" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="17" fill="#294253" font-weight="700">Trail Mug</text>
+<text x="52" y="196" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="13" fill="#294253" font-weight="400">gear</text>
+<text x="36" y="232" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="13" fill="#527082" font-weight="400">검색 결과 1개 · 검색어를 바꾸면 목록도 바뀝니다.</text>
+</svg>

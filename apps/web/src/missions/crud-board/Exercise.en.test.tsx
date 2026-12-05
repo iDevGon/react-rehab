@@ -12,7 +12,9 @@ describe("crud-board mission", () => {
     await user.type(screen.getByLabelText(/^card title$/i), "Ship starter");
     await user.click(screen.getByRole("button", { name: /add card/i }));
 
-    expect(screen.getByRole("button", { name: "Ship starter" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Ship starter" })
+    ).toBeInTheDocument();
   });
 
   test("selects and edits a card", async () => {
@@ -20,16 +22,27 @@ describe("crud-board mission", () => {
 
     render(<Exercise />);
 
-    await user.click(screen.getByRole("button", { name: "Write mission tests" }));
+    await user.click(
+      screen.getByRole("button", { name: "Write mission tests" })
+    );
 
-    expect(screen.getByLabelText(/selected card title/i)).toHaveValue("Write mission tests");
+    expect(screen.getByLabelText(/selected card title/i)).toHaveValue(
+      "Write mission tests"
+    );
 
     await user.clear(screen.getByLabelText(/selected card title/i));
-    await user.type(screen.getByLabelText(/selected card title/i), "Write meaningful tests");
+    await user.type(
+      screen.getByLabelText(/selected card title/i),
+      "Write meaningful tests"
+    );
     await user.click(screen.getByRole("button", { name: /save changes/i }));
 
-    expect(screen.getByRole("button", { name: "Write meaningful tests" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Write mission tests" })).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Write meaningful tests" })
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Write mission tests" })
+    ).not.toBeInTheDocument();
   });
 
   test("deletes the selected card", async () => {
@@ -37,10 +50,14 @@ describe("crud-board mission", () => {
 
     render(<Exercise />);
 
-    await user.click(screen.getByRole("button", { name: "Write mission tests" }));
+    await user.click(
+      screen.getByRole("button", { name: "Write mission tests" })
+    );
     await user.click(screen.getByRole("button", { name: /delete selected/i }));
 
-    expect(screen.queryByRole("button", { name: "Write mission tests" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Write mission tests" })
+    ).not.toBeInTheDocument();
     expect(screen.getByText(/no card selected/i)).toBeInTheDocument();
   });
 
@@ -50,11 +67,15 @@ describe("crud-board mission", () => {
     render(<Exercise />);
 
     await user.click(screen.getByRole("button", { name: "Review behavior" }));
-    expect(screen.getByLabelText(/selected card title/i)).toHaveValue("Review behavior");
+    expect(screen.getByLabelText(/selected card title/i)).toHaveValue(
+      "Review behavior"
+    );
 
     await user.click(screen.getByRole("button", { name: /clear selection/i }));
 
     expect(screen.getByLabelText(/selected card title/i)).toHaveValue("");
-    expect(screen.getByRole("button", { name: "Review behavior" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Review behavior" })
+    ).toBeInTheDocument();
   });
 });

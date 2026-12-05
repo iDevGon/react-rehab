@@ -98,3 +98,7 @@ and this common requirements document. They should not provide full replacement
 solution code unless the user explicitly asks for it after receiving feedback.
 They should not grade visual design unless the user explicitly asks for design
 feedback.
+
+## Language-specific grading
+
+Korean is the default language. Run only `Exercise.ko.test.tsx` for Korean requirements or `Exercise.en.test.tsx` for English requirements. Korean tests accept the documented Korean UI labels as well as the original English starter labels. Keep fixture names, API data and option values stable. You do not need to implement both UI languages.

@@ -168,8 +168,8 @@ h1 {
 
 h2 {
   font-size: 3.2rem;
-  line-height: 0.95;
-  max-width: 12ch;
+  line-height: 1.2;
+  max-width: none;
 }
 
 h3 {
@@ -246,6 +246,7 @@ li {
   cursor: pointer;
   padding: var(--space-sm);
   text-align: left;
+  text-decoration: none;
 }
 
 .mission-button:hover,
@@ -355,11 +356,11 @@ li {
   background: var(--accent-deep);
 }
 
-.review-button:disabled {
+.review-button[aria-pressed="true"] {
   border-color: var(--line);
   background: var(--paper-quiet);
   color: var(--ink-soft);
-  cursor: default;
+  cursor: pointer;
 }
 
 .info-grid,
@@ -369,7 +370,7 @@ li {
 }
 
 .info-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
 }
 
 .command-grid {
@@ -392,16 +393,6 @@ li {
   padding: var(--space-lg);
 }
 
-.info-card.locked {
-  background: repeating-linear-gradient(
-    -45deg,
-    oklch(94% 0.014 238),
-    oklch(94% 0.014 238) 10px,
-    oklch(91% 0.018 238) 10px,
-    oklch(91% 0.018 238) 20px
-  );
-}
-
 .info-card h3,
 .preview-heading h3 {
   display: inline-flex;
@@ -419,7 +410,7 @@ li {
   background: var(--accent-soft);
 }
 
-.info-card ul {
+.info-card ol {
   display: grid;
   gap: var(--space-xs);
   margin: 0;
@@ -573,5 +564,35 @@ li {
   .review-button:hover:not(:disabled),
   .preview-panel button:hover {
     transform: translateY(-1px);
+  }
+}
+
+.reference-image {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.label-reference summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.label-reference ul {
+  columns: 2;
+  padding-left: 1.2rem;
+  margin: 0;
+}
+
+.label-reference li {
+  break-inside: avoid;
+  margin-bottom: 0.4rem;
+}
+
+@media (max-width: 640px) {
+  .label-reference ul {
+    columns: 1;
   }
 }

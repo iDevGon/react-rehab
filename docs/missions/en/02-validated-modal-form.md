@@ -1,57 +1,40 @@
 # Mission 02: Validated Modal Form
 
-Common requirements: [common-requirements.md](./common-requirements.md)
+![Target screen](../../../apps/web/public/mission-previews/en/validated-modal-form.svg)
 
-## Purpose
+The wireframe illustrates behavior; visual styling is up to you.
 
-Practice modal state, controlled form fields, multi-field validation, keyboard
-dismissal, and saving submitted data. This mission is intentionally more complex
-than a required-field form: it asks you to coordinate text inputs, a select, a
-date input, a checkbox, field-level errors, and duplicate detection.
+[Common requirements](./common-requirements.md)
 
-## Target File
+## Goal
 
-`apps/web/src/missions/validated-modal-form/Exercise.tsx`
+Build a new-contact modal for a team contact list. The starter provides only an Add contact button and an empty list.
 
-## What To Build
+**Target file:** `apps/web/src/missions/validated-modal-form/Exercise.tsx`
 
-Implement a contact invitation modal.
+## Required behavior
 
-The starter has only an inactive `Add contact` button and an empty contacts list.
-Implement modal opening and closing, all form fields, validation, and saved
-contact rendering to complete the invitation flow.
+- Open an accessible ‘New contact’ dialog from Add contact. Give every input an accessible label.
+- Use text inputs for name/email, a role select (Designer, Engineer, PM), date input and invitation checkbox.
+- Trim the name and email; require at least two name characters, a valid email and no duplicates.
+- Require a role, a start date today or later, and invitation consent.
+- Keep invalid submissions open with field errors; clear only the error of a field that becomes valid.
+- Store valid contacts in React state, close and reset the form, and list name, email, role and start date.
+- Cancel or Escape closes without saving. Do not send email or persist to a server.
 
-## Required Fields
+## UI labels and test contract
 
+Use the English labels below so the tests can find controls and messages. Preserve fixture data and option values.
+
+- `Add contact`
+- `New contact`
 - `Name`
 - `Email`
 - `Role`
 - `Start date`
 - `Send invitation email`
-
-`Role` must support these values:
-
-- `Designer`
-- `Engineer`
-- `PM`
-
-## Validation Rules
-
-- Name is required after trimming whitespace.
-- Trimmed name must be at least 2 characters.
-- Email is required after trimming whitespace.
-- Email must look like a valid email address.
-- Email must be unique compared with already saved contacts.
-- Role is required.
-- Start date is required.
-- Start date cannot be before today's date.
-- `Send invitation email` must be checked before saving.
-- Invalid submit must show field-level error messages.
-- After an invalid submit, changing a field to a valid value clears that field's
-  error while leaving unrelated field errors visible.
-
-Use these exact English error messages so the tests and the UI agree:
-
+- `Save contact`
+- `Cancel`
 - `Name is required`
 - `Name must be at least 2 characters`
 - `Email is required`
@@ -62,74 +45,27 @@ Use these exact English error messages so the tests and the UI agree:
 - `Start date cannot be in the past`
 - `Invitation consent is required`
 
-## Requirements
+Role option values are `Designer`, `Engineer`, and `PM`. Dates use YYYY-MM-DD.
 
-- Clicking `Add contact` opens the `New contact` dialog.
-- Pressing `Escape` closes the dialog without saving.
-- Clicking `Cancel` closes the dialog without saving.
-- Invalid submit keeps the dialog open and shows field-level errors.
-- Valid submit adds the contact to the saved contacts list.
-- Saved contacts render the contact name, email, role, and start date.
-- Valid submit closes the dialog.
-- Valid submit clears the form for the next contact.
-- Duplicate email validation uses the saved contacts list as its source of truth.
+## Verify manually
 
-## Completion Criteria
-
-- The mission-specific test command passes.
-- The dialog has an accessible dialog role and name.
-- Every form control has an accessible label.
-- Field-level errors are visible after invalid submit.
-- Editing one field can clear only that field's error.
-- Valid contact data appears in the saved contacts list.
-- Cancel and Escape do not add a contact.
-- Duplicate emails are rejected after at least one contact has been saved.
-
-## Manual Verification
-
-1. Run the app with `pnpm dev`.
-2. Open the Validated Modal Form mission.
-3. Click `Add contact`.
-4. Press `Escape` and confirm the dialog closes.
-5. Open it again and click `Save contact` with empty fields.
-6. Confirm errors appear for name, email, role, start date, and invitation
-   consent.
-7. Enter a one-character name, invalid email, and yesterday's date.
-8. Confirm the specific name length, email format, and past-date errors.
-9. Fix only the name and confirm the name error clears while other errors
-   remain.
-10. Complete every field with a future or current start date, then save.
-11. Confirm the contact appears with name, email, role, and start date.
-12. Try saving another contact with the same email and confirm the duplicate
-    email error appears.
-
-## Test Command
-
-```bash
-pnpm --filter @react-rehab/web test src/missions/validated-modal-form/Exercise.test.tsx
-```
-
-## What The Tests Check
-
-- The dialog opens from the trigger button.
-- Escape closes the dialog.
-- Empty submit shows all required-field errors.
-- Invalid name, email, and past date show specific errors.
-- Editing a field can clear that field's error without clearing unrelated
-  errors.
-- Valid submit renders name, email, role, and start date.
-- Duplicate email submit is rejected and keeps the dialog open.
+1. Open the modal and submit an empty form; all required-field errors appear.
+2. Submit a one-character name, invalid email and yesterday's date; each has its own error.
+3. Correct only the name; other errors remain.
+4. Save valid values, then reopen: the contact is listed and the form is empty.
+5. Submit an existing email; the modal stays open with a duplicate error.
+6. Cancel and Escape leave the list unchanged.
 
 ## Constraints
 
-- Do not store validation messages as permanent saved data.
-- Do not submit invalid contacts.
-- Do not make the modal always visible to satisfy tests.
-- Do not hard-code test-only branches.
-- Keep validation derived from current form values and saved contacts.
+- Give every field an accessible label and the modal an accessible dialog role and name.
+- Keep form values separate from stored contacts; do not persist validation errors.
+- No server, database, localStorage or actual email is needed.
 
-## Agent Evaluation Criteria
+## Run tests
 
-An AI reviewer should check modal state, keyboard handling, controlled field
-state, validation before mutation, duplicate detection, saved contact rendering,
-accessibility labels, and whether the tests pass without hard-coded shortcuts.
+```bash
+pnpm --filter @react-rehab/web test src/missions/validated-modal-form/Exercise.en.test.tsx
+```
+
+Mark complete when requirements, tests and manual checks are satisfied. AI evaluation: `$rehab-eval 2 en`.

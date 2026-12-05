@@ -1,76 +1,53 @@
 # Mission 05: CRUD Board
 
-Common requirements: [common-requirements.md](./common-requirements.md)
+![Target screen](../../../apps/web/public/mission-previews/en/crud-board.svg)
 
-## Purpose
+The wireframe illustrates behavior; visual styling is up to you.
 
-Practice local CRUD state: creating, selecting, editing, deleting, and clearing
-selection. This mission resembles a small internal tool or task board.
+[Common requirements](./common-requirements.md)
 
-## Target File
+## Goal
 
-`apps/web/src/missions/crud-board/Exercise.tsx`
+Build a small task board where cards can be created, selected, renamed and deleted. The starter has an input, list and editor.
 
-## What To Build
+**Target file:** `apps/web/src/missions/crud-board/Exercise.tsx`
 
-Implement a small editable board.
+## Required behavior
 
-The starter renders an input for a new card title, a board list, and a selected
-card editor. The visible UI exists, but actions do not correctly update state.
-Your job is to wire the list, selected card id, and draft editing state.
+- Add a new selectable card from the title input and clear the input.
+- Selecting a card loads its title into the editor.
+- Save changes updates only the selected card.
+- Delete removes only the selected card and clears selection.
+- Clear selection keeps all cards and clears the editor.
+- Use stable card IDs and keep draft values separate from committed cards.
 
-## Requirements
+## UI labels and test contract
 
-- Add a new card from the `Card title` field.
-- Clear the new-card field after adding.
-- Select a card by clicking its button.
-- Selecting a card fills the editor with that card title.
-- Editing and saving updates only the selected card.
-- Deleting removes only the selected card.
-- Clearing selection leaves all cards intact and resets the editor.
+Use the English labels below so the tests can find controls and messages. Preserve fixture data and option values.
 
-## Completion Criteria
+- `Card title`
+- `Add card`
+- `Selected card title`
+- `Save changes`
+- `Delete selected`
+- `Clear selection`
+- `No card selected`
 
-- The mission-specific test command passes.
-- Adding creates a visible card.
-- Selecting a card fills the edit field.
-- Saving updates the selected card in the board list.
-- Deleting removes the selected card and clears selection.
-- Clearing selection does not delete any cards.
+## Verify manually
 
-## Manual Verification
-
-1. Run the app with `pnpm dev`.
-2. Open the CRUD Board mission.
-3. Add a card named `Ship starter`.
-4. Select an existing card and confirm the editor fills.
-5. Rename the selected card and save.
-6. Delete a selected card and confirm only that card disappears.
-7. Select another card, clear selection, and confirm the card remains.
-
-## Test Command
-
-```bash
-pnpm --filter @react-rehab/web test src/missions/crud-board/Exercise.test.tsx
-```
-
-## What The Tests Check
-
-- Add creates a new selectable card.
-- Select loads the selected card title into the editor.
-- Save updates the selected card.
-- Delete removes the selected card.
-- Clear selection preserves cards and resets the selected state.
+1. Add Ship starter: the card appears and the creation input clears.
+2. Select Write mission tests, rename and save: only that card changes.
+3. Delete the selected card: other cards remain.
+4. Select another card and clear: the list remains and the editor resets.
 
 ## Constraints
 
-- Do not use array indexes as stable card identity.
-- Do not edit every card when saving one selected card.
-- Do not delete a card when the user only clears selection.
-- Keep draft input state separate from committed card list state.
+- Use stable card IDs rather than array indexes. Clear the creation input after adding.
 
-## Agent Evaluation Criteria
+## Run tests
 
-An AI reviewer should check identity handling, source state shape, selected card
-behavior, draft state reset, CRUD interactions, accessibility of controls, and
-behavior test results.
+```bash
+pnpm --filter @react-rehab/web test src/missions/crud-board/Exercise.en.test.tsx
+```
+
+Mark complete when requirements, tests and manual checks are satisfied. AI evaluation: `$rehab-eval 5 en`.

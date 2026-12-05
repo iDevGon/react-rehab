@@ -34,7 +34,12 @@ export function formatMissionReport(files: MissionReportFile[]): string {
     return "";
   }
 
-  const headers = ["Mission", "Requirement", "Result"];
+  const korean = files.every((file) =>
+    file.filepath.endsWith("Exercise.ko.test.tsx")
+  );
+  const headers = korean
+    ? ["미션", "요구사항", "결과"]
+    : ["Mission", "Requirement", "Result"];
   const widths = headers.map((header, index) =>
     Math.max(
       displayWidth(header),
@@ -44,7 +49,7 @@ export function formatMissionReport(files: MissionReportFile[]): string {
 
   return [
     "",
-    "Mission Test Results",
+    korean ? "미션 테스트 결과" : "Mission Test Results",
     "",
     makeRule("┌", "┬", "┐", widths),
     makeRow(headers, widths),
@@ -104,15 +109,18 @@ function getState(test: Test): MissionReportState {
 
 function formatMissionName(filepath: string): string {
   const match = filepath.match(
-    /\/src\/missions\/([^/]+)\/Exercise\.test\.tsx$/
+    /\/src\/missions\/([^/]+)\/Exercise(?:\.(ko|en))?\.test\.tsx$/
   );
   const slug = match?.[1] ?? filepath.replace(/^.*\/([^/]+)$/, "$1");
 
-  return slug
-    .split("-")
-    .filter(Boolean)
-    .map((word) => word[0].toUpperCase() + word.slice(1))
-    .join(" ");
+  const locale = match?.[2];
+  return (
+    slug
+      .split("-")
+      .filter(Boolean)
+      .map((word) => word[0].toUpperCase() + word.slice(1))
+      .join(" ") + (locale ? ` (${locale.toUpperCase()})` : "")
+  );
 }
 
 function makeRule(

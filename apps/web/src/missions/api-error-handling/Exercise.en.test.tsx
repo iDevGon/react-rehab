@@ -36,7 +36,9 @@ describe("api-error-handling mission", () => {
 
     await user.click(screen.getByRole("button", { name: /load profile/i }));
 
-    expect(await screen.findByText("Ada Lovelace", undefined, { timeout: 300 })).toBeInTheDocument();
+    expect(
+      await screen.findByText("Ada Lovelace", undefined, { timeout: 300 })
+    ).toBeInTheDocument();
     expect(screen.getByText("ada@example.com")).toBeInTheDocument();
     expect(screen.getByText("analytical-engine")).toBeInTheDocument();
   });
@@ -46,17 +48,23 @@ describe("api-error-handling mission", () => {
 
     render(<Exercise />);
 
-    await user.click(screen.getByRole("checkbox", { name: /make next request fail/i }));
+    await user.click(
+      screen.getByRole("checkbox", { name: /make next request fail/i })
+    );
     await user.click(screen.getByRole("button", { name: /load profile/i }));
 
-    expect(await screen.findByRole("alert", undefined, { timeout: 300 })).toHaveTextContent(
-      /could not load profile/i
-    );
+    expect(
+      await screen.findByRole("alert", undefined, { timeout: 300 })
+    ).toHaveTextContent(/could not load profile/i);
 
-    await user.click(screen.getByRole("checkbox", { name: /make next request fail/i }));
+    await user.click(
+      screen.getByRole("checkbox", { name: /make next request fail/i })
+    );
     await user.click(screen.getByRole("button", { name: /retry/i }));
 
-    expect(await screen.findByText("Ada Lovelace", undefined, { timeout: 300 })).toBeInTheDocument();
+    expect(
+      await screen.findByText("Ada Lovelace", undefined, { timeout: 300 })
+    ).toBeInTheDocument();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
@@ -65,11 +73,17 @@ describe("api-error-handling mission", () => {
 
     render(<Exercise />);
 
-    await user.click(screen.getByRole("checkbox", { name: /make next request fail/i }));
+    await user.click(
+      screen.getByRole("checkbox", { name: /make next request fail/i })
+    );
     await user.click(screen.getByRole("button", { name: /load profile/i }));
-    expect(await screen.findByRole("alert", undefined, { timeout: 300 })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("alert", undefined, { timeout: 300 })
+    ).toBeInTheDocument();
 
-    await user.click(screen.getByRole("checkbox", { name: /make next request fail/i }));
+    await user.click(
+      screen.getByRole("checkbox", { name: /make next request fail/i })
+    );
     await user.click(screen.getByRole("button", { name: /retry/i }));
 
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();

@@ -1,30 +1,76 @@
 import { getMissionBundle, type Locale } from "@react-rehab/missions";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { getMissions } from "./missions/registry";
 
 export default function App() {
-  const [locale, setLocale] = useState<Locale>("en");
+  const [locale, setLocale] = useState<Locale>(() =>
+    localStorage.getItem("rehab.locale") === "en" ? "en" : "ko"
+  );
   const bundle = getMissionBundle(locale);
   const copy = bundle.app;
   const missions = useMemo(() => getMissions(locale), [locale]);
-  const [selectedId, setSelectedId] = useState(missions[0]?.id ?? "");
-  const [reviewedIds, setReviewedIds] = useState<string[]>([]);
+  const [selectedId, setSelectedId] = useState(
+    () => location.pathname.split("/")[2] ?? ""
+  );
+  const [completedIds, setCompletedIds] = useState<string[]>(() => {
+    try {
+      const stored: unknown = JSON.parse(
+        localStorage.getItem("rehab.completed") ?? "[]"
+      );
+      return Array.isArray(stored)
+        ? stored.filter(
+            (id): id is string =>
+              typeof id === "string" &&
+              missions.some((mission) => mission.id === id)
+          )
+        : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    const onPopState = () =>
+      setSelectedId(location.pathname.split("/")[2] ?? "");
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem("rehab.locale", locale);
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  useEffect(() => {
+    localStorage.setItem("rehab.completed", JSON.stringify(completedIds));
+  }, [completedIds]);
 
   const selectedMission = useMemo(
     () => missions.find((mission) => mission.id === selectedId) ?? missions[0],
     [missions, selectedId]
   );
 
+  useEffect(() => {
+    if (
+      selectedMission &&
+      location.pathname !== `/missions/${selectedMission.id}`
+    ) {
+      history.replaceState(null, "", `/missions/${selectedMission.id}`);
+    }
+  }, [selectedMission]);
+
   if (!selectedMission) {
     return <main className="empty-app">{copy.noMissions}</main>;
   }
 
   const Exercise = selectedMission.Exercise;
-  const reviewed = reviewedIds.includes(selectedMission.id);
+  const completed = completedIds.includes(selectedMission.id);
 
-  function markReviewed() {
-    setReviewedIds((ids) =>
-      ids.includes(selectedMission.id) ? ids : [...ids, selectedMission.id]
+  function toggleCompleted() {
+    setCompletedIds((ids) =>
+      ids.includes(selectedMission.id)
+        ? ids.filter((id) => id !== selectedMission.id)
+        : [...ids, selectedMission.id]
     );
   }
 
@@ -58,30 +104,45 @@ export default function App() {
         <nav aria-label={copy.navLabel} className="mission-nav">
           {missions.map((mission, index) => {
             const active = mission.id === selectedMission.id;
-            const isReviewed = reviewedIds.includes(mission.id);
+            const isCompleted = completedIds.includes(mission.id);
 
             return (
-              <button
+              <a
                 aria-current={active ? "page" : undefined}
                 className={active ? "mission-button active" : "mission-button"}
                 key={mission.id}
-                onClick={() => setSelectedId(mission.id)}
-                type="button"
+                href={`/missions/${mission.id}`}
+                onClick={(event) => {
+                  if (
+                    event.metaKey ||
+                    event.ctrlKey ||
+                    event.shiftKey ||
+                    event.altKey ||
+                    event.button !== 0
+                  )
+                    return;
+                  event.preventDefault();
+                  if (!active) {
+                    history.pushState(null, "", `/missions/${mission.id}`);
+                    setSelectedId(mission.id);
+                  }
+                }}
               >
                 <span className="mission-index">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="mission-button-copy">
                   <span>{mission.title}</span>
-                  <span>{isReviewed ? copy.reviewed : mission.summary}</span>
+                  <span>{isCompleted ? copy.completed : mission.summary}</span>
                 </span>
-              </button>
+              </a>
             );
           })}
         </nav>
 
         <p className="progress">
-          {reviewedIds.length} / {missions.length} {copy.progressReviewed}
+          {completedIds.length} / {missions.length}
+          {copy.progressCompleted}
         </p>
       </aside>
 
@@ -94,12 +155,24 @@ export default function App() {
           </div>
           <button
             className="review-button"
-            disabled={reviewed}
-            onClick={markReviewed}
+            aria-pressed={completed}
+            onClick={toggleCompleted}
             type="button"
           >
-            {reviewed ? copy.reviewed : copy.markReviewed}
+            {completed ? copy.undoCompleted : copy.markCompleted}
           </button>
+        </section>
+
+        <section className="preview-panel" aria-labelledby="reference-title">
+          <div className="preview-heading">
+            <h3 id="reference-title">{copy.referenceTitle}</h3>
+            <p>{copy.referenceDescription}</p>
+          </div>
+          <img
+            className="reference-image"
+            src={`/mission-previews/${locale}/${selectedMission.id}.svg`}
+            alt={`${selectedMission.title} — ${copy.referenceTitle}`}
+          />
         </section>
 
         <section className="info-grid" aria-label={copy.missionDetails}>
@@ -111,18 +184,17 @@ export default function App() {
             title={copy.manualVerification}
             items={selectedMission.verification}
           />
-          <InfoCard title={copy.retrospective} locked={!reviewed}>
-            {reviewed ? (
-              <ul>
-                {selectedMission.retrospective.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            ) : (
-              <p>{copy.retrospectiveLocked}</p>
-            )}
-          </InfoCard>
         </section>
+
+        <details className="info-card label-reference">
+          <summary>{copy.uiLabels}</summary>
+          <p>{copy.uiLabelsDescription}</p>
+          <ul>
+            {selectedMission.uiLabels.map((label) => (
+              <li key={label}>{label}</li>
+            ))}
+          </ul>
+        </details>
 
         <section className="command-grid" aria-label={copy.missionWorkspace}>
           <InfoCard title={copy.testCommand}>
@@ -148,23 +220,21 @@ export default function App() {
 function InfoCard({
   children,
   items,
-  locked = false,
   title
 }: {
   children?: React.ReactNode;
   items?: string[];
-  locked?: boolean;
   title: string;
 }) {
   return (
-    <article className={locked ? "info-card locked" : "info-card"}>
+    <article className="info-card">
       <h3>{title}</h3>
       {items ? (
-        <ul>
+        <ol>
           {items.map((item) => (
             <li key={item}>{item}</li>
           ))}
-        </ul>
+        </ol>
       ) : (
         children
       )}

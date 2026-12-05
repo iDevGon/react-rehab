@@ -8,7 +8,7 @@ describe("derived-state mission", () => {
     render(<Exercise />);
 
     expect(screen.getByText("Total quantity: 6")).toBeInTheDocument();
-    expect(screen.getByText("Total price: $50.00")).toBeInTheDocument();
+    expect(screen.getByText("Total price: $74.00")).toBeInTheDocument();
   });
 
   test("derives selected count from checked items", async () => {
@@ -27,10 +27,14 @@ describe("derived-state mission", () => {
 
     render(<Exercise />);
 
-    await user.click(screen.getByRole("button", { name: /increase coffee beans/i }));
-    await user.click(screen.getByRole("button", { name: /decrease paper filters/i }));
+    await user.click(
+      screen.getByRole("button", { name: /increase coffee beans/i })
+    );
+    await user.click(
+      screen.getByRole("button", { name: /decrease paper filters/i })
+    );
 
     expect(screen.getByText("Total quantity: 6")).toBeInTheDocument();
-    expect(screen.getByText("Total price: $60.00")).toBeInTheDocument();
+    expect(screen.getByText("Total price: $90.00")).toBeInTheDocument();
   });
 });

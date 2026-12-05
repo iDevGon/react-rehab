@@ -1,38 +1,47 @@
 # Mission 07: Debounced Search
 
+![Target screen](../../../apps/web/public/mission-previews/en/debounced-search.svg)
+
+The wireframe illustrates behavior; visual styling is up to you.
+
 [Common requirements](./common-requirements.md)
 
-## Purpose
+## Goal
 
-Reduce search API requests while typing.
+Reduce the number of search API requests from the starter, which searches on every keystroke. The mock API returns an array of strings.
 
-## Target file
+**Target file:** `apps/web/src/missions/debounced-search/Exercise.tsx`
 
-`apps/web/src/missions/debounced-search/Exercise.tsx`
+## Required behavior
 
-## Starter behavior
+- Reflect input immediately.
+- Call GET /api/search?q=<query> only after 300ms without typing.
+- Do not request blank or whitespace-only queries; clear results.
+- Cancel scheduled requests when clearing or unmounting.
+- Prevent stale responses from overwriting current results; display the actual request count.
 
-The mock endpoint is `GET /api/search?q=<query>` and returns a JSON string array. The supplied starter requests on every nonblank keystroke. Keep the request counter tied to actual fetch calls. Blank means an empty or whitespace-only query. The results list must be empty after clearing, even if an earlier response arrives later.
+## UI labels and test contract
 
-## Requirements
+Use the English labels below so the tests can find controls and messages. Preserve fixture data and option values.
 
-- Update the input immediately; request only after 300 ms of inactivity.
-- Do not request blank queries; clear results and cancel scheduled work on clear or unmount.
-- Render only results matching the latest query; keep the request counter accurate.
+- `Results`
+- `Request count`
 
-## Manual verification
+## Verify manually
 
-- Type several letters quickly and check that only one request is sent.
-- Clear the input before the delay and verify no request occurs.
-- Change the query while a request is pending and check that old results never replace new ones.
+1. Type deck quickly: input appears immediately and one request fires after 300ms.
+2. Clear the query during the wait: no request fires.
+3. Change the query to route while a request is pending: older results cannot overwrite it.
+4. Clearing the query keeps results empty even if an older response arrives.
 
-## Retrospective
+## Constraints
 
-- How does debounce differ from throttle?
-- How do cleanup and stale responses affect correctness?
+- Preserve mock API data and count actual fetch calls.
 
-## Test
+## Run tests
 
 ```bash
-pnpm --filter @react-rehab/web test src/missions/debounced-search/Exercise.test.tsx
+pnpm --filter @react-rehab/web test src/missions/debounced-search/Exercise.en.test.tsx
 ```
+
+Mark complete when requirements, tests and manual checks are satisfied. AI evaluation: `$rehab-eval 7 en`.

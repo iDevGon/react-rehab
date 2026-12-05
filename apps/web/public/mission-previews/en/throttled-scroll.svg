@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="359" viewBox="0 0 760 359" role="img"><title>Scroll progress</title>
+<rect x="0" y="0" width="760" height="359" rx="14" fill="#e9eff3" stroke="none"/>
+<rect x="16" y="16" width="728" height="327" rx="12" fill="#fff" stroke="#ccd9e3"/>
+<text x="36" y="49" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="22" fill="#19364c" font-weight="700">Scroll progress</text>
+<path d="M36 65 L724 65" fill="none" stroke="#dce4eb" stroke-width="1.5"/>
+<text x="36" y="93" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="16" fill="#294253" font-weight="700">Scroll progress: 50%</text>
+<text x="523" y="93" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="15" fill="#294253" font-weight="400">Update count: 2</text>
+<rect x="36" y="104" width="688" height="12" rx="6" fill="#dce6ec" stroke="none"/>
+<rect x="36" y="104" width="344" height="12" rx="6" fill="#32829a" stroke="none"/>
+<rect x="36" y="133" width="688" height="178" rx="7" fill="#f6f9fb" stroke="#c5d3dc"/>
+<text x="52" y="160" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="16" fill="#294253" font-weight="700">Scrollable article</text>
+<rect x="52" y="183" width="570" height="7" rx="3" fill="#d2e0e8" stroke="none"/>
+<rect x="52" y="198" width="602" height="7" rx="3" fill="#d2e0e8" stroke="none"/>
+<rect x="52" y="213" width="533" height="7" rx="3" fill="#d2e0e8" stroke="none"/>
+<rect x="52" y="242" width="601" height="7" rx="3" fill="#d2e0e8" stroke="none"/>
+<rect x="52" y="257" width="548" height="7" rx="3" fill="#d2e0e8" stroke="none"/>
+<rect x="52" y="272" width="420" height="7" rx="3" fill="#d2e0e8" stroke="none"/>
+<rect x="704" y="142" width="8" height="159" rx="4" fill="#dce6ec" stroke="none"/>
+<rect x="704" y="201" width="8" height="42" rx="4" fill="#7396ab" stroke="none"/>
+<text x="36" y="337" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="13" fill="#527082" font-weight="400">First update immediately; latest position at 100 ms intervals</text>
+</svg>

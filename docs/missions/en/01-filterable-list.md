@@ -1,75 +1,49 @@
 # Mission 01: Filterable List
 
-Common requirements: [common-requirements.md](./common-requirements.md)
+![Target screen](../../../apps/web/public/mission-previews/en/filterable-list.svg)
 
-## Purpose
+The wireframe illustrates behavior; visual styling is up to you.
 
-Practice controlled inputs, derived lists, conditional rendering, and empty
-states. The goal is to make the visible inventory list depend on the current
-search text and category filter without mutating the original item data.
+[Common requirements](./common-requirements.md)
 
-## Target File
+## Goal
 
-`apps/web/src/missions/filterable-list/Exercise.tsx`
+Make a trip inventory searchable by name and category. The starter has three items and inactive filter controls.
 
-## What To Build
+**Target file:** `apps/web/src/missions/filterable-list/Exercise.tsx`
 
-Implement search and category filtering for the trip inventory list.
+## Required behavior
 
-The starter renders three inventory items, a search input, and a category
-select. At first, the controls do not affect the rendered list. Your job is to
-store the current control values, derive the visible items from those values,
-and render an empty state when nothing matches.
+- Filter items by name, ignoring case.
+- Filter by the selected category; All categories removes that restriction.
+- Apply both filters together.
+- Show ‘No items match’ only when there are no matches.
+- Do not mutate the original inventory.
 
-## Requirements
+## UI labels and test contract
 
-- Typing into `Search items` filters items by item name.
-- Search should be case-insensitive.
-- Choosing a category filters items by category.
-- The `All categories` option shows every category.
-- Search and category filters should work together.
-- When no items match, show a clear empty state containing `No items match`.
-- Do not mutate the original inventory array.
+Use the English labels below so the tests can find controls and messages. Preserve fixture data and option values.
 
-## Completion Criteria
+- `Search items`
+- `Category`
+- `No items match`
 
-- The mission-specific test command passes.
-- Search hides non-matching items.
-- Category selection hides items from other categories.
-- Combining search and category still produces the correct result.
-- The empty state appears only when the derived result list is empty.
+Category option values: `all`, `clothing`, `gear`, `stationery`.
 
-## Manual Verification
+## Verify manually
 
-1. Run the app with `pnpm dev`.
-2. Open the Filterable List mission.
-3. Type `mug` in the search field.
-4. Confirm only `Trail Mug` remains visible.
-5. Clear search and choose `Clothing`.
-6. Confirm only `Atlas Jacket` remains visible.
-7. Type a string that matches nothing.
-8. Confirm the empty state appears.
-
-## Test Command
-
-```bash
-pnpm --filter @react-rehab/web test src/missions/filterable-list/Exercise.test.tsx
-```
-
-## What The Tests Check
-
-- Search narrows the visible results by name.
-- Category selection narrows the visible results by category.
-- A no-match search renders the empty state.
+1. Searching with mixed case gives the same results.
+2. Combining mug with clothing shows no matches.
+3. Clearing the query and category restores all three items.
 
 ## Constraints
 
-- Do not replace the static data with hard-coded filtered outputs.
-- Do not hide items with CSS while leaving them in the result list.
-- Keep the solution small; this mission does not need a custom hook.
+- Do not hardcode results or hide unmatched items only with CSS. A custom hook is not required.
 
-## Agent Evaluation Criteria
+## Run tests
 
-An AI reviewer should check that the implementation uses controlled inputs,
-derives visible items from state, keeps source data unchanged, passes the
-behavior tests, and renders a meaningful empty state.
+```bash
+pnpm --filter @react-rehab/web test src/missions/filterable-list/Exercise.en.test.tsx
+```
+
+Mark complete when requirements, tests and manual checks are satisfied. AI evaluation: `$rehab-eval 1 en`.

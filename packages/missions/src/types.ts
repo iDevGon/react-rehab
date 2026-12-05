@@ -6,9 +6,9 @@ export type MissionContent = {
   summary: string;
   targetFile: string;
   requirements: string[];
+  uiLabels: string[];
   testCommand: string;
   verification: string[];
-  retrospective: string[];
 };
 
 export type AppCopy = {
@@ -17,13 +17,16 @@ export type AppCopy = {
   appSummary: string;
   navLabel: string;
   currentMission: string;
-  reviewed: string;
-  markReviewed: string;
-  progressReviewed: string;
+  completed: string;
+  markCompleted: string;
+  undoCompleted: string;
+  progressCompleted: string;
   requirements: string;
   manualVerification: string;
-  retrospective: string;
-  retrospectiveLocked: string;
+  uiLabels: string;
+  uiLabelsDescription: string;
+  referenceTitle: string;
+  referenceDescription: string;
   testCommand: string;
   targetFile: string;
   missionWorkspace: string;

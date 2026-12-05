@@ -12,7 +12,8 @@ test("updates immediately and commits only the latest scroll position after 100 
     scrollHeight: { value: 1000 },
     clientHeight: { value: 200 }
   });
-  const scroll = (scrollTop: number) => fireEvent.scroll(region, { target: { scrollTop } });
+  const scroll = (scrollTop: number) =>
+    fireEvent.scroll(region, { target: { scrollTop } });
   scroll(80);
   expect(screen.getByLabelText("Scroll progress")).toHaveTextContent("10%");
   scroll(160);

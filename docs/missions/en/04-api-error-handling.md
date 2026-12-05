@@ -1,115 +1,64 @@
 # Mission 04: API Error Handling
 
-Common requirements: [common-requirements.md](./common-requirements.md)
+![Target screen](../../../apps/web/public/mission-previews/en/api-error-handling.svg)
 
-## Purpose
+The wireframe illustrates behavior; visual styling is up to you.
 
-Practice explicit async state management against an example API: loading,
-success, failure, retry, and stale error clearing. This mirrors the shape of a
-small production data-loading component while keeping the API local through MSW.
+[Common requirements](./common-requirements.md)
 
-## Target File
+## Goal
 
-`apps/web/src/missions/api-error-handling/Exercise.tsx`
+Build a profile loader with loading, success, failure and retry states. The starter provides a request helper, buttons and a failure toggle.
 
-## What To Build
+**Target file:** `apps/web/src/missions/api-error-handling/Exercise.tsx`
 
-Implement a profile loader using the provided MSW example API.
+## Required behavior
 
-The starter renders a `Load profile` button, a `Retry` button, a failure toggle,
-and a status area. It includes a `requestProfile` helper that calls the example
-API, but the UI states are incomplete. Your job is to model the async state
-clearly and render the correct UI for each phase.
+- Load profile calls GET /api/profile.
+- The failure toggle requests GET /api/profile?fail=true.
+- Show a loading status while the request is pending.
+- Render the response name, email and project on success.
+- Render an accessible alert on failure.
+- Retry uses the same request flow; clear stale errors when starting and replace them with data on success.
 
-## API Spec
+## UI labels and test contract
 
-The app and tests provide this endpoint with MSW. Do not call a real external
-API.
+Use the English labels below so the tests can find controls and messages. Preserve fixture data and option values.
 
-### `GET /api/profile`
+- `Load profile`
+- `Make next request fail`
+- `Loading profile`
+- `Could not load profile`
+- `Retry`
 
-Successful response:
+### Mock API
 
-```json
-{
-  "id": "profile_ada",
-  "name": "Ada Lovelace",
-  "email": "ada@example.com",
-  "project": "analytical-engine"
-}
-```
-
-### `GET /api/profile?fail=true`
-
-Failure response:
+`GET /api/profile` — 200
 
 ```json
-{
-  "error": {
-    "code": "PROFILE_UNAVAILABLE",
-    "message": "Could not load profile"
-  }
-}
+{ "id": "profile_ada", "name": "Ada Lovelace", "email": "ada@example.com", "project": "analytical-engine" }
 ```
 
-Status code: `500`
+`GET /api/profile?fail=true` — 500
 
-## Requirements
-
-- Clicking `Load profile` calls `GET /api/profile`.
-- Enabling `Make next request fail` makes the next load call
-  `GET /api/profile?fail=true`.
-- While the request is pending, render a loading status containing
-  `Loading profile`.
-- On success, render the returned profile name, email, and project.
-- On failure, render an accessible error with role `alert`.
-- Retry uses the same loading path as the initial load.
-- Starting a new request clears any stale error before the new result arrives.
-- Successful retry replaces the old error with profile data.
-
-## Completion Criteria
-
-- The mission-specific test command passes.
-- Loading, success, error, and retry states are all visible at the right time.
-- Old errors do not remain visible during a new request.
-- The component uses the provided MSW API, not a real external API.
-
-## Manual Verification
-
-1. Run the app with `pnpm dev`.
-2. Open the API Error Handling mission.
-3. Click `Load profile` and confirm loading appears.
-4. Confirm successful profile data appears.
-5. Enable `Make next request fail` and load again.
-6. Confirm an accessible error appears.
-7. Disable failure and retry.
-8. Confirm the error clears and profile data appears again.
-
-## Test Command
-
-```bash
-pnpm --filter @react-rehab/web test src/missions/api-error-handling/Exercise.test.tsx
+```json
+{ "error": { "code": "PROFILE_UNAVAILABLE", "message": "Could not load profile" } }
 ```
 
-## What The Tests Check
+## Verify manually
 
-- Loading state appears while fetching.
-- The component calls `/api/profile`.
-- Successful requests render profile data.
-- Failed requests render an accessible error.
-- Retry can recover after failure.
-- Stale errors clear before a new request starts.
+1. Load the profile: loading appears before Ada Lovelace's data.
+2. Enable the failure toggle and load: an error appears.
+3. Disable failure and retry: the old error clears immediately, then data appears.
 
 ## Constraints
 
-- Do not use a real external API.
-- Do not replace the MSW API with a different data source.
-- Do not render success and error at the same time.
-- Do not leave an old error visible while a new request is loading.
-- Keep async state explicit enough to reason about.
+- Use only the supplied MSW API. Do not show success data and an error simultaneously.
 
-## Agent Evaluation Criteria
+## Run tests
 
-An AI reviewer should check async state shape, loading/error/data transitions,
-retry behavior, accessible error output, stale error clearing, and behavior test
-results.
+```bash
+pnpm --filter @react-rehab/web test src/missions/api-error-handling/Exercise.en.test.tsx
+```
+
+Mark complete when requirements, tests and manual checks are satisfied. AI evaluation: `$rehab-eval 4 en`.

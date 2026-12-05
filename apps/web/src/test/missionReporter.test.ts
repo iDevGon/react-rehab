@@ -35,4 +35,32 @@ describe("formatMissionReport", () => {
       ].join("\n")
     );
   });
+  test("distinguishes Korean and English test suites", () => {
+    const report = formatMissionReport([
+      {
+        filepath:
+          "/repo/apps/web/src/missions/filterable-list/Exercise.ko.test.tsx",
+        tests: [{ name: "상품 이름으로 검색한다", state: "pass" }]
+      },
+      {
+        filepath:
+          "/repo/apps/web/src/missions/filterable-list/Exercise.en.test.tsx",
+        tests: [{ name: "searches items by name", state: "pass" }]
+      }
+    ]);
+    expect(report).toContain("Filterable List (KO)");
+    expect(report).toContain("Filterable List (EN)");
+    expect(report).toContain("상품 이름으로 검색한다");
+  });
+  test("uses Korean report headers for a Korean-only test run", () => {
+    const report = formatMissionReport([
+      {
+        filepath:
+          "/repo/apps/web/src/missions/filterable-list/Exercise.ko.test.tsx",
+        tests: [{ name: "상품 이름으로 검색한다", state: "pass" }]
+      }
+    ]);
+    expect(report).toContain("미션 테스트 결과");
+    expect(report).toContain("요구사항");
+  });
 });

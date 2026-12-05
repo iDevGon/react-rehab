@@ -1,37 +1,46 @@
 # Mission 08: Throttled Scroll
 
+![Target screen](../../../apps/web/public/mission-previews/en/throttled-scroll.svg)
+
+The wireframe illustrates behavior; visual styling is up to you.
+
 [Common requirements](./common-requirements.md)
 
-## Purpose
+## Goal
 
-Limit scroll progress updates during continuous scrolling.
+Improve a scroll progress display that currently updates on every event. Reduce updates without losing the first or final position.
 
-## Target file
+**Target file:** `apps/web/src/missions/throttled-scroll/Exercise.tsx`
 
-`apps/web/src/missions/throttled-scroll/Exercise.tsx`
+## Required behavior
 
-## Starter behavior
+- Update progress immediately on the first scroll event.
+- Round the scroll offset divided by scrollable distance to a percentage.
+- During continuous scrolling, update at least 100ms apart and commit the latest position at the end of the interval.
+- Cancel pending updates on unmount and display the actual update count.
 
-The starter updates on every scroll event. Keep the percentage rounded to the nearest integer: scrollTop divided by the scrollable distance, multiplied by 100. The first event is leading, and the last event within a throttle window must be reflected at its trailing edge.
+## UI labels and test contract
 
-## Requirements
+Use the English labels below so the tests can find controls and messages. Preserve fixture data and option values.
 
-- Update progress immediately on the first scroll.
-- During scrolling, commit updates at most once per 100 ms and eventually show the latest position.
-- Cancel pending updates on unmount; keep the update counter accurate.
+- `Scrollable article`
+- `Scroll progress`
+- `Update count`
 
-## Manual verification
+## Verify manually
 
-- Scroll continuously and compare update count with the unoptimized starter.
-- Stop scrolling and confirm the final progress is correct.
+1. The first scroll immediately updates progress.
+2. Multiple events within 100ms do not trigger intermediate updates.
+3. The final position is reflected after scrolling stops.
 
-## Retrospective
+## Constraints
 
-- Why is debounce unsuitable for continuous progress?
-- How do leading and trailing updates differ?
+- Preserve the progress calculation and count actual updates.
 
-## Test
+## Run tests
 
 ```bash
-pnpm --filter @react-rehab/web test src/missions/throttled-scroll/Exercise.test.tsx
+pnpm --filter @react-rehab/web test src/missions/throttled-scroll/Exercise.en.test.tsx
 ```
+
+Mark complete when requirements, tests and manual checks are satisfied. AI evaluation: `$rehab-eval 8 en`.

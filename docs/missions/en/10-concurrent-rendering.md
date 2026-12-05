@@ -1,37 +1,49 @@
 # Mission 10: Concurrent Rendering
 
+![Target screen](../../../apps/web/public/mission-previews/en/concurrent-rendering.svg)
+
+The wireframe illustrates behavior; visual styling is up to you.
+
 [Common requirements](./common-requirements.md)
 
-## Purpose
+## Goal
 
-Keep search input and category controls responsive while rendering a large list.
+Improve search and category responsiveness while rendering 1,200 expensive rows. Final results must remain correct.
 
-## Target file
+**Target file:** `apps/web/src/missions/concurrent-rendering/Exercise.tsx`
 
-`apps/web/src/missions/concurrent-rendering/Exercise.tsx`
+## Required behavior
 
-## Starter behavior
+- Update the input immediately and use useDeferredValue for the slow list.
+- Use useTransition for category changes without blocking input.
+- Distinguish stale search results from pending category changes and show Ready when both finish.
+- Separate and memoize the expensive list; keep the 1,200 rows and artificial rendering cost.
+- Render accurate results for the final query and category.
 
-The starter deliberately renders 1,200 costly rows synchronously. Keep the simulated row workload and result data unchanged. Show Ready when neither a transition nor deferred search is pending, and distinguish a stale search from a pending category transition. Automated tests check hook usage and final results; verify responsiveness, memoization and intermediate feedback manually.
+## UI labels and test contract
 
-## Requirements
+Use the English labels below so the tests can find controls and messages. Preserve fixture data and option values.
 
-- Keep controlled search input urgent; use useDeferredValue for the slow results.
-- Use useTransition for category changes; expose pending and stale feedback without disabling controls.
-- Separate and memoize the expensive results component; keep results correct after updates settle.
+- `Design`
+- `Results`
+- `Render status`
+- `Ready`
 
-## Manual verification
+## Verify manually
 
-- Type quickly while the large result list is rendering; observe responsive input and stale feedback.
-- Switch categories rapidly; verify pending feedback and final results.
+1. Type Item 42 rapidly: the input reflects each keystroke immediately.
+2. While previous results are shown, the stale state is visible.
+3. Switch to Design: observe pending state and final Design Item 42 result.
+4. When both updates finish, Ready appears.
 
-## Retrospective
+## Constraints
 
-- How do deferred values and transitions differ from debounce?
-- Why must the slow work be isolated from urgent renders?
+- Preserve row rendering cost and data. Tests do not fully verify responsiveness or intermediate indicators; check them in the browser.
 
-## Test
+## Run tests
 
 ```bash
-pnpm --filter @react-rehab/web test src/missions/concurrent-rendering/Exercise.test.tsx
+pnpm --filter @react-rehab/web test src/missions/concurrent-rendering/Exercise.en.test.tsx
 ```
+
+Mark complete when requirements, tests and manual checks are satisfied. AI evaluation: `$rehab-eval 10 en`.

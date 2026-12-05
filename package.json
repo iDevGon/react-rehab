@@ -15,7 +15,9 @@
     "ci": "biome ci .",
     "test": "pnpm --filter @react-rehab/web test",
     "test:watch": "pnpm --filter @react-rehab/web test:watch",
-    "typecheck": "pnpm --filter @react-rehab/web typecheck"
+    "typecheck": "pnpm --filter @react-rehab/web typecheck",
+    "test:ko": "pnpm --filter @react-rehab/web test Exercise.ko.test.tsx",
+    "test:en": "pnpm --filter @react-rehab/web test Exercise.en.test.tsx"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.0"
