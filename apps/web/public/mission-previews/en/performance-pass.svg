@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="307" viewBox="0 0 760 307" role="img"><title>Project filter</title>
-<rect x="0" y="0" width="760" height="307" rx="14" fill="#e9eff3" stroke="none"/>
-<rect x="16" y="16" width="728" height="275" rx="12" fill="#fff" stroke="#ccd9e3"/>
-<text x="36" y="49" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="22" fill="#19364c" font-weight="700">Project filter</text>
-<path d="M36 65 L724 65" fill="none" stroke="#dce4eb" stroke-width="1.5"/>
-<text x="36" y="91" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="13" fill="#476174" font-weight="700">Filter projects</text>
-<rect x="36" y="98" width="502" height="37" rx="7" fill="#fff" stroke="#bdcbd6"/>
-<text x="48" y="122" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="14" fill="#294253" font-weight="400">deck</text>
-<rect x="552" y="98" width="172" height="36" rx="7" fill="#f4f7f9" stroke="#b8c8d5"/>
-<text x="564" y="121" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="14" fill="#284658" font-weight="700">Toggle density</text>
-<rect x="36" y="150" width="688" height="55" rx="7" fill="#f3f8fa" stroke="#d5e1e7"/>
-<text x="52" y="182" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="18" fill="#294253" font-weight="700">Deck Builder</text>
-<rect x="36" y="222" width="688" height="65" rx="7" fill="#eaf3f4" stroke="none"/>
-<text x="52" y="249" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="14" fill="#294253" font-weight="700">Calculation runs</text>
-<text x="52" y="276" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="20" fill="#23566a" font-weight="700">2  →  still 2 after toggling density</text>
+<rect x="0" y="0" width="760" height="307" rx="14" fill="#f0efea" stroke="none"/>
+<rect x="16" y="16" width="728" height="275" rx="12" fill="#fff" stroke="#e2e2db"/>
+<text x="36" y="49" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="22" fill="#232b28" font-weight="700">Project filter</text>
+<path d="M36 65 L724 65" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<text x="36" y="91" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="13" fill="#596560" font-weight="700">Filter projects</text>
+<rect x="36" y="98" width="502" height="37" rx="7" fill="#fff" stroke="#c8cec8"/>
+<text x="48" y="122" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="14" fill="#232b28" font-weight="400">deck</text>
+<rect x="552" y="98" width="172" height="36" rx="7" fill="#f0efea" stroke="#c8cec8"/>
+<text x="564" y="121" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="14" fill="#3c4642" font-weight="700">Toggle density</text>
+<rect x="36" y="150" width="688" height="55" rx="7" fill="#f7f6f2" stroke="#e2e2db"/>
+<text x="52" y="182" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="18" fill="#232b28" font-weight="700">Deck Builder</text>
+<rect x="36" y="222" width="688" height="65" rx="7" fill="#e5f2ec" stroke="none"/>
+<text x="52" y="249" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="14" fill="#232b28" font-weight="700">Calculation runs</text>
+<text x="52" y="276" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="20" fill="#0d5041" font-weight="700">2  →  still 2 after toggling density</text>
 </svg>

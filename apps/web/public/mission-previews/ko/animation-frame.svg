@@ -1,43 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" role="img"><title>드래그 미리보기</title>
-<rect x="0" y="0" width="760" height="360" rx="14" fill="#e9eff3" stroke="none"/>
-<rect x="16" y="16" width="728" height="328" rx="12" fill="#fff" stroke="#ccd9e3"/>
-<text x="36" y="49" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="22" fill="#19364c" font-weight="700">드래그 미리보기</text>
-<path d="M36 65 L724 65" fill="none" stroke="#dce4eb" stroke-width="1.5"/>
-<text x="36" y="92" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="16" fill="#294253" font-weight="700">위치: 30, 40</text>
-<text x="523" y="92" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="15" fill="#294253" font-weight="400">갱신 횟수: 1</text>
-<rect x="36" y="110" width="688" height="205" rx="7" fill="#f4f8fa" stroke="#bacbd7"/>
-<text x="52" y="133" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="13" fill="#527082" font-weight="400">드래그 영역</text>
-<path d="M60 143 L60 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M90 143 L90 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M120 143 L120 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M150 143 L150 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M180 143 L180 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M210 143 L210 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M240 143 L240 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M270 143 L270 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M300 143 L300 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M330 143 L330 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M360 143 L360 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M390 143 L390 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M420 143 L420 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M450 143 L450 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M480 143 L480 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M510 143 L510 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M540 143 L540 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M570 143 L570 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M600 143 L600 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M630 143 L630 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M660 143 L660 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M690 143 L690 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M49 153 L713 153" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M49 183 L713 183" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M49 213 L713 213" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M49 243 L713 243" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M49 273 L713 273" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<path d="M49 303 L713 303" fill="none" stroke="#e2ebf0" stroke-width="1.5"/>
-<rect x="65" y="150" width="120" height="48" rx="7" fill="#e0e9ee" stroke="#bacbd7"/>
-<rect x="95" y="190" width="120" height="48" rx="7" fill="#d2eae2" stroke="#78a797"/>
-<text x="108" y="219" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="15" fill="#235d50" font-weight="700">드래그하세요</text>
-<text x="185" y="184" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="24" fill="#527082" font-weight="400">↘</text>
-<text x="36" y="338" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="13" fill="#527082" font-weight="400">여러 포인터 이동을 모아 마지막 좌표만 화면에 반영</text>
+<rect x="0" y="0" width="760" height="360" rx="14" fill="#f0efea" stroke="none"/>
+<rect x="16" y="16" width="728" height="328" rx="12" fill="#fff" stroke="#e2e2db"/>
+<text x="36" y="49" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="22" fill="#232b28" font-weight="700">드래그 미리보기</text>
+<path d="M36 65 L724 65" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<text x="36" y="92" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="16" fill="#232b28" font-weight="700">위치: 30, 40</text>
+<text x="523" y="92" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="15" fill="#232b28" font-weight="400">갱신 횟수: 1</text>
+<rect x="36" y="110" width="688" height="205" rx="7" fill="#f7f6f2" stroke="#c8cec8"/>
+<text x="52" y="133" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="13" fill="#596560" font-weight="400">드래그 영역</text>
+<path d="M60 143 L60 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M90 143 L90 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M120 143 L120 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M150 143 L150 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M180 143 L180 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M210 143 L210 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M240 143 L240 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M270 143 L270 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M300 143 L300 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M330 143 L330 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M360 143 L360 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M390 143 L390 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M420 143 L420 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M450 143 L450 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M480 143 L480 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M510 143 L510 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M540 143 L540 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M570 143 L570 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M600 143 L600 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M630 143 L630 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M660 143 L660 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M690 143 L690 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M49 153 L713 153" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M49 183 L713 183" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M49 213 L713 213" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M49 243 L713 243" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M49 273 L713 273" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<path d="M49 303 L713 303" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<rect x="65" y="150" width="120" height="48" rx="7" fill="#e2e2db" stroke="#c8cec8"/>
+<rect x="95" y="190" width="120" height="48" rx="7" fill="#e5f2ec" stroke="#b9d6c9"/>
+<text x="108" y="219" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="15" fill="#0d5041" font-weight="700">드래그하세요</text>
+<text x="185" y="184" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="24" fill="#596560" font-weight="400">↘</text>
+<text x="36" y="338" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="13" fill="#596560" font-weight="400">여러 포인터 이동을 모아 마지막 좌표만 화면에 반영</text>
 </svg>

@@ -65,6 +65,10 @@ export default function App() {
 
   const Exercise = selectedMission.Exercise;
   const completed = completedIds.includes(selectedMission.id);
+  const missionNumber = String(missions.indexOf(selectedMission) + 1).padStart(
+    2,
+    "0"
+  );
 
   function toggleCompleted() {
     setCompletedIds((ids) =>
@@ -101,7 +105,20 @@ export default function App() {
           </button>
         </fieldset>
 
+        <div className="sidebar-progress">
+          <p className="progress">
+            {completedIds.length} / {missions.length}
+            {copy.progressCompleted}
+          </p>
+          <progress
+            aria-label={copy.progressCompleted.trim()}
+            value={completedIds.length}
+            max={missions.length}
+          />
+        </div>
+
         <nav aria-label={copy.navLabel} className="mission-nav">
+          <p className="nav-heading">{copy.navLabel}</p>
           {missions.map((mission, index) => {
             const active = mission.id === selectedMission.id;
             const isCompleted = completedIds.includes(mission.id);
@@ -133,23 +150,23 @@ export default function App() {
                 </span>
                 <span className="mission-button-copy">
                   <span>{mission.title}</span>
-                  <span>{isCompleted ? copy.completed : mission.summary}</span>
+                  {isCompleted && (
+                    <span className="completion-status">{copy.completed}</span>
+                  )}
                 </span>
               </a>
             );
           })}
         </nav>
-
-        <p className="progress">
-          {completedIds.length} / {missions.length}
-          {copy.progressCompleted}
-        </p>
       </aside>
 
       <main className="mission-panel">
         <section className="mission-header" aria-labelledby="mission-title">
           <div>
-            <p className="eyebrow">{copy.currentMission}</p>
+            <p className="eyebrow">
+              {copy.currentMission} <span aria-hidden="true">/</span>{" "}
+              {missionNumber}
+            </p>
             <h2 id="mission-title">{selectedMission.title}</h2>
             <p>{selectedMission.summary}</p>
           </div>
@@ -159,59 +176,82 @@ export default function App() {
             onClick={toggleCompleted}
             type="button"
           >
+            <span aria-hidden="true" className="completion-icon">
+              {completed ? "✓" : "+"}
+            </span>
             {completed ? copy.undoCompleted : copy.markCompleted}
           </button>
         </section>
 
-        <section className="preview-panel" aria-labelledby="reference-title">
-          <div className="preview-heading">
-            <h3 id="reference-title">{copy.referenceTitle}</h3>
-            <p>{copy.referenceDescription}</p>
+        <div className="mission-workspace">
+          <div className="mission-instructions">
+            <section className="info-grid" aria-label={copy.missionDetails}>
+              <InfoCard
+                title={copy.requirements}
+                items={selectedMission.requirements}
+              />
+              <InfoCard
+                title={copy.manualVerification}
+                items={selectedMission.verification}
+              />
+            </section>
+
+            <details className="info-card label-reference">
+              <summary>{copy.uiLabels}</summary>
+              <p>{copy.uiLabelsDescription}</p>
+              <ul>
+                {selectedMission.uiLabels.map((label) => (
+                  <li key={label}>{label}</li>
+                ))}
+              </ul>
+            </details>
+
+            <section
+              className="command-grid"
+              aria-label={copy.missionWorkspace}
+            >
+              <InfoCard title={copy.targetFile}>
+                <code>{selectedMission.targetFile}</code>
+              </InfoCard>
+              <InfoCard title={copy.testCommand}>
+                <code>{selectedMission.testCommand}</code>
+              </InfoCard>
+            </section>
           </div>
-          <img
-            className="reference-image"
-            src={`/mission-previews/${locale}/${selectedMission.id}.svg`}
-            alt={`${selectedMission.title} — ${copy.referenceTitle}`}
-          />
-        </section>
 
-        <section className="info-grid" aria-label={copy.missionDetails}>
-          <InfoCard
-            title={copy.requirements}
-            items={selectedMission.requirements}
-          />
-          <InfoCard
-            title={copy.manualVerification}
-            items={selectedMission.verification}
-          />
-        </section>
+          <div className="mission-previews">
+            <section
+              className="preview-panel reference-panel"
+              aria-labelledby="reference-title"
+            >
+              <div className="preview-heading">
+                <h3 id="reference-title">{copy.referenceTitle}</h3>
+                <p>{copy.referenceDescription}</p>
+              </div>
+              <img
+                className="reference-image"
+                src={`/mission-previews/${locale}/${selectedMission.id}.svg`}
+                alt={`${selectedMission.title} — ${copy.referenceTitle}`}
+              />
+            </section>
 
-        <details className="info-card label-reference">
-          <summary>{copy.uiLabels}</summary>
-          <p>{copy.uiLabelsDescription}</p>
-          <ul>
-            {selectedMission.uiLabels.map((label) => (
-              <li key={label}>{label}</li>
-            ))}
-          </ul>
-        </details>
-
-        <section className="command-grid" aria-label={copy.missionWorkspace}>
-          <InfoCard title={copy.testCommand}>
-            <code>{selectedMission.testCommand}</code>
-          </InfoCard>
-          <InfoCard title={copy.targetFile}>
-            <code>{selectedMission.targetFile}</code>
-          </InfoCard>
-        </section>
-
-        <section className="preview-panel" aria-labelledby="preview-title">
-          <div className="preview-heading">
-            <p className="eyebrow">{copy.livePreview}</p>
-            <h3 id="preview-title">{copy.exerciseSurface}</h3>
+            <section
+              className="preview-panel live-panel"
+              aria-labelledby="preview-title"
+            >
+              <div className="preview-heading">
+                <p className="eyebrow">
+                  <span className="live-dot" aria-hidden="true" />
+                  {copy.livePreview}
+                </p>
+                <h3 id="preview-title">{copy.exerciseSurface}</h3>
+              </div>
+              <div className="exercise-surface">
+                <Exercise />
+              </div>
+            </section>
           </div>
-          <Exercise />
-        </section>
+        </div>
       </main>
     </div>
   );

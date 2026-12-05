@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="356" viewBox="0 0 760 356" role="img"><title>큰 목록 검색</title>
-<rect x="0" y="0" width="760" height="356" rx="14" fill="#e9eff3" stroke="none"/>
-<rect x="16" y="16" width="728" height="324" rx="12" fill="#fff" stroke="#ccd9e3"/>
-<text x="36" y="49" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="22" fill="#19364c" font-weight="700">큰 목록 검색</text>
-<path d="M36 65 L724 65" fill="none" stroke="#dce4eb" stroke-width="1.5"/>
-<text x="36" y="89" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="13" fill="#476174" font-weight="700">검색</text>
-<rect x="36" y="96" width="688" height="37" rx="7" fill="#fff" stroke="#bdcbd6"/>
-<text x="48" y="120" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="14" fill="#294253" font-weight="400">Item 42</text>
-<rect x="36" y="150" width="104" height="36" rx="7" fill="#f4f7f9" stroke="#b8c8d5"/>
-<text x="48" y="173" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="14" fill="#284658" font-weight="700">전체</text>
-<rect x="152" y="150" width="130" height="36" rx="7" fill="#245a70" stroke="#245a70"/>
+<rect x="0" y="0" width="760" height="356" rx="14" fill="#f0efea" stroke="none"/>
+<rect x="16" y="16" width="728" height="324" rx="12" fill="#fff" stroke="#e2e2db"/>
+<text x="36" y="49" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="22" fill="#232b28" font-weight="700">큰 목록 검색</text>
+<path d="M36 65 L724 65" fill="none" stroke="#e2e2db" stroke-width="1.5"/>
+<text x="36" y="89" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="13" fill="#596560" font-weight="700">검색</text>
+<rect x="36" y="96" width="688" height="37" rx="7" fill="#fff" stroke="#c8cec8"/>
+<text x="48" y="120" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="14" fill="#232b28" font-weight="400">Item 42</text>
+<rect x="36" y="150" width="104" height="36" rx="7" fill="#f0efea" stroke="#c8cec8"/>
+<text x="48" y="173" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="14" fill="#3c4642" font-weight="700">전체</text>
+<rect x="152" y="150" width="130" height="36" rx="7" fill="#146653" stroke="#146653"/>
 <text x="164" y="173" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="14" fill="#fff" font-weight="700">디자인</text>
-<rect x="294" y="150" width="174" height="36" rx="7" fill="#f4f7f9" stroke="#b8c8d5"/>
-<text x="306" y="173" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="14" fill="#284658" font-weight="700">엔지니어링</text>
-<rect x="36" y="203" width="688" height="39" rx="7" fill="#eaf3f4" stroke="none"/>
-<text x="51" y="228" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="14" fill="#23566a" font-weight="700">렌더링 상태: 준비 완료</text>
-<rect x="36" y="258" width="688" height="50" rx="7" fill="#f4f7fa" stroke="#c6d5df"/>
-<text x="52" y="289" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="17" fill="#294253" font-weight="700">Design Item 42</text>
-<text x="36" y="335" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="13" fill="#527082" font-weight="400">검색 지연 상태와 카테고리 전환 대기 상태는 구분해서 표시</text>
+<rect x="294" y="150" width="174" height="36" rx="7" fill="#f0efea" stroke="#c8cec8"/>
+<text x="306" y="173" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="14" fill="#3c4642" font-weight="700">엔지니어링</text>
+<rect x="36" y="203" width="688" height="39" rx="7" fill="#e5f2ec" stroke="none"/>
+<text x="51" y="228" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="14" fill="#0d5041" font-weight="700">렌더링 상태: 준비 완료</text>
+<rect x="36" y="258" width="688" height="50" rx="7" fill="#f7f6f2" stroke="#c8cec8"/>
+<text x="52" y="289" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="17" fill="#232b28" font-weight="700">Design Item 42</text>
+<text x="36" y="335" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="13" fill="#596560" font-weight="400">검색 지연 상태와 카테고리 전환 대기 상태는 구분해서 표시</text>
 </svg>
