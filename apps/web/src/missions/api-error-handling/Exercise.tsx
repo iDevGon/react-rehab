@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useExerciseText } from "../exerciseLocale";
+import { useState } from 'react';
+import { useExerciseText } from '../exerciseLocale';
 
 type Profile = {
   email: string;
@@ -9,10 +9,10 @@ type Profile = {
 };
 
 async function requestProfile(shouldFail: boolean): Promise<Profile> {
-  const response = await fetch(`/api/profile${shouldFail ? "?fail=true" : ""}`);
+  const response = await fetch(`/api/profile${shouldFail ? '?fail=true' : ''}`);
 
   if (!response.ok) {
-    throw new Error("Could not load profile");
+    throw new Error('Could not load profile');
   }
 
   return response.json() as Promise<Profile>;
@@ -27,29 +27,29 @@ export default function Exercise() {
   }
 
   return (
-    <section aria-labelledby="api-title">
-      <h2 id="api-title">{text("Profile Loader", "프로필 불러오기")}</h2>
+    <section aria-labelledby='api-title'>
+      <h2 id='api-title'>{text('Profile Loader', '프로필 불러오기')}</h2>
 
       <label>
         <input
           checked={shouldFail}
           onChange={(event) => setShouldFail(event.target.checked)}
-          type="checkbox"
+          type='checkbox'
         />
-        {text("Make next request fail", "다음 요청 실패시키기")}
+        {text('Make next request fail', '다음 요청 실패시키기')}
       </label>
 
       <div>
-        <button onClick={loadProfile} type="button">
-          {text("Load profile", "프로필 불러오기")}
+        <button onClick={loadProfile} type='button'>
+          {text('Load profile', '프로필 불러오기')}
         </button>
-        <button onClick={loadProfile} type="button">
-          {text("Retry", "재시도")}
+        <button onClick={loadProfile} type='button'>
+          {text('Retry', '재시도')}
         </button>
       </div>
 
-      <p role="status">
-        {text("No profile loaded.", "아직 불러온 프로필이 없습니다.")}
+      <p role='status'>
+        {text('No profile loaded.', '아직 불러온 프로필이 없습니다.')}
       </p>
     </section>
   );

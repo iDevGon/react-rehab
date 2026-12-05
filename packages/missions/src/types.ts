@@ -1,4 +1,4 @@
-export type Locale = "en" | "ko";
+export type Locale = 'en' | 'ko';
 
 export type MissionContent = {
   id: string;

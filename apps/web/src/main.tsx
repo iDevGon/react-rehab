@@ -1,20 +1,20 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import App from "./App";
-import "./App.css";
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App';
+import './App.css';
 
 if (import.meta.env.DEV) {
-  const { worker } = await import("./mocks/browser");
+  const { worker } = await import('./mocks/browser');
 
   await worker.start({
-    onUnhandledRequest: "bypass"
+    onUnhandledRequest: 'bypass'
   });
 }
 
-const rootElement = document.getElementById("root");
+const rootElement = document.getElementById('root');
 
 if (!rootElement) {
-  throw new Error("Root element not found");
+  throw new Error('Root element not found');
 }
 
 createRoot(rootElement).render(

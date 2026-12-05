@@ -1,7 +1,7 @@
-import type { File, Task, Test } from "vitest";
-import type { Reporter } from "vitest/reporters";
+import type { File, Task, Test } from 'vitest';
+import type { Reporter } from 'vitest/reporters';
 
-export type MissionReportState = "pass" | "fail" | "skip";
+export type MissionReportState = 'pass' | 'fail' | 'skip';
 
 export interface MissionReportTest {
   name: string;
@@ -14,9 +14,9 @@ export interface MissionReportFile {
 }
 
 const statusLabels: Record<MissionReportState, string> = {
-  pass: "✅ PASS",
-  fail: "❌ FAIL",
-  skip: "⏭️ SKIP"
+  pass: '✅ PASS',
+  fail: '❌ FAIL',
+  skip: '⏭️ SKIP'
 };
 
 export function formatMissionReport(files: MissionReportFile[]): string {
@@ -31,15 +31,15 @@ export function formatMissionReport(files: MissionReportFile[]): string {
   );
 
   if (rows.length === 0) {
-    return "";
+    return '';
   }
 
   const korean = files.every((file) =>
-    file.filepath.endsWith("Exercise.ko.test.tsx")
+    file.filepath.endsWith('Exercise.ko.test.tsx')
   );
   const headers = korean
-    ? ["미션", "요구사항", "결과"]
-    : ["Mission", "Requirement", "Result"];
+    ? ['미션', '요구사항', '결과']
+    : ['Mission', 'Requirement', 'Result'];
   const widths = headers.map((header, index) =>
     Math.max(
       displayWidth(header),
@@ -48,23 +48,23 @@ export function formatMissionReport(files: MissionReportFile[]): string {
   );
 
   return [
-    "",
-    korean ? "미션 테스트 결과" : "Mission Test Results",
-    "",
-    makeRule("┌", "┬", "┐", widths),
+    '',
+    korean ? '미션 테스트 결과' : 'Mission Test Results',
+    '',
+    makeRule('┌', '┬', '┐', widths),
     makeRow(headers, widths),
-    makeRule("├", "┼", "┤", widths),
+    makeRule('├', '┼', '┤', widths),
     ...rows.map((row) => makeRow(row.cells, widths)),
-    makeRule("└", "┴", "┘", widths),
-    ""
-  ].join("\n");
+    makeRule('└', '┴', '┘', widths),
+    ''
+  ].join('\n');
 }
 
 export default class MissionReporter implements Reporter {
   onFinished(files: File[]): void {
     const output = formatMissionReport(
       files
-        .filter((file) => file.filepath.includes("/src/missions/"))
+        .filter((file) => file.filepath.includes('/src/missions/'))
         .map((file) => ({
           filepath: file.filepath,
           tests: collectTests(file)
@@ -79,7 +79,7 @@ export default class MissionReporter implements Reporter {
 }
 
 function collectTests(task: Task): MissionReportTest[] {
-  if (task.type === "test") {
+  if (task.type === 'test') {
     return [
       {
         name: task.name,
@@ -92,34 +92,34 @@ function collectTests(task: Task): MissionReportTest[] {
 }
 
 function getState(test: Test): MissionReportState {
-  if (test.mode === "skip" || test.mode === "todo") {
-    return "skip";
+  if (test.mode === 'skip' || test.mode === 'todo') {
+    return 'skip';
   }
 
-  if (test.result?.state === "pass") {
-    return "pass";
+  if (test.result?.state === 'pass') {
+    return 'pass';
   }
 
-  if (test.result?.state === "fail") {
-    return "fail";
+  if (test.result?.state === 'fail') {
+    return 'fail';
   }
 
-  return "skip";
+  return 'skip';
 }
 
 function formatMissionName(filepath: string): string {
   const match = filepath.match(
     /\/src\/missions\/([^/]+)\/Exercise(?:\.(ko|en))?\.test\.tsx$/
   );
-  const slug = match?.[1] ?? filepath.replace(/^.*\/([^/]+)$/, "$1");
+  const slug = match?.[1] ?? filepath.replace(/^.*\/([^/]+)$/, '$1');
 
   const locale = match?.[2];
   return (
     slug
-      .split("-")
+      .split('-')
       .filter(Boolean)
       .map((word) => word[0].toUpperCase() + word.slice(1))
-      .join(" ") + (locale ? ` (${locale.toUpperCase()})` : "")
+      .join(' ') + (locale ? ` (${locale.toUpperCase()})` : '')
   );
 }
 
@@ -129,22 +129,22 @@ function makeRule(
   right: string,
   widths: number[]
 ) {
-  return `${left}${widths.map((width) => "─".repeat(width + 2)).join(middle)}${right}`;
+  return `${left}${widths.map((width) => '─'.repeat(width + 2)).join(middle)}${right}`;
 }
 
 function makeRow(cells: string[], widths: number[]) {
-  return `│ ${cells.map((cell, index) => padCell(cell, widths[index])).join(" │ ")} │`;
+  return `│ ${cells.map((cell, index) => padCell(cell, widths[index])).join(' │ ')} │`;
 }
 
 function padCell(value: string, width: number) {
-  return `${value}${" ".repeat(width - displayWidth(value))}`;
+  return `${value}${' '.repeat(width - displayWidth(value))}`;
 }
 
 function displayWidth(value: string) {
   let width = 0;
 
   for (const char of value) {
-    if (char === "\uFE0F") {
+    if (char === '\uFE0F') {
       continue;
     }
 
@@ -161,5 +161,5 @@ function isWideChar(char: string) {
 }
 
 function normalizeCell(value: string): string {
-  return value.replace(/\s+/g, " ").trim();
+  return value.replace(/\s+/g, ' ').trim();
 }
