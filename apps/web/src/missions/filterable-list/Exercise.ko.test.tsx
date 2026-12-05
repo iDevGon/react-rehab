@@ -11,7 +11,7 @@ describe('filterable-list 미션', () => {
     render(<Exercise />);
 
     await user.type(
-      screen.getByLabelText(/(?:search items|상품 검색)/i),
+      screen.getByRole('searchbox', { name: /^(?:search items|상품 검색)$/i }),
       'mug'
     );
 
@@ -41,7 +41,7 @@ describe('filterable-list 미션', () => {
     render(<Exercise />);
 
     await user.type(
-      screen.getByLabelText(/(?:search items|상품 검색)/i),
+      screen.getByRole('searchbox', { name: /^(?:search items|상품 검색)$/i }),
       'zzzz'
     );
 
