@@ -28,6 +28,9 @@ export type AppCopy = {
   referenceTitle: string;
   referenceDescription: string;
   testCommand: string;
+  copyCommand: string;
+  commandCopied: string;
+  copyFailed: string;
   targetFile: string;
   missionWorkspace: string;
   missionDetails: string;

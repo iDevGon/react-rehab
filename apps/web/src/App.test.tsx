@@ -169,4 +169,23 @@ describe("미션 러너", () => {
         preview.queryByText(englishLabel)
     ).toBeInTheDocument();
   });
+  test("현재 미션과 언어의 테스트 명령을 복사한다", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole("button", { name: "복사" }));
+    expect(await navigator.clipboard.readText()).toBe(
+      "pnpm --filter @react-rehab/web test src/missions/filterable-list/Exercise.ko.test.tsx"
+    );
+    expect(
+      screen.getByRole("button", { name: "복사 완료" })
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("link", { name: /검증이 있는 모달 폼/ }));
+    await user.click(screen.getByRole("button", { name: "English" }));
+    await user.click(screen.getByRole("button", { name: "Copy" }));
+    expect(await navigator.clipboard.readText()).toBe(
+      "pnpm --filter @react-rehab/web test src/missions/validated-modal-form/Exercise.en.test.tsx"
+    );
+    expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
+  });
 });

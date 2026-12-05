@@ -21,6 +21,9 @@ export const en: MissionLocaleBundle = {
     referenceDescription:
       "An example of the finished behavior. Visual styling is up to you.",
     testCommand: "Test Command",
+    copyCommand: "Copy",
+    commandCopied: "Copied",
+    copyFailed: "Could not copy. Please copy the command manually.",
     targetFile: "Target File",
     missionWorkspace: "Mission workspace",
     missionDetails: "Mission details",

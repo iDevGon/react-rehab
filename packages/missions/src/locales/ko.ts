@@ -21,6 +21,9 @@ export const ko: MissionLocaleBundle = {
     referenceDescription:
       "완성 후의 동작 예시입니다. 디자인은 자유롭게 구현하세요.",
     testCommand: "테스트 명령",
+    copyCommand: "복사",
+    commandCopied: "복사 완료",
+    copyFailed: "복사하지 못했습니다. 명령을 직접 복사해 주세요.",
     targetFile: "대상 파일",
     missionWorkspace: "미션 작업 영역",
     missionDetails: "미션 상세",

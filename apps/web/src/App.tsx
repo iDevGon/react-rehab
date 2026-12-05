@@ -1,4 +1,8 @@
-import { getMissionBundle, type Locale } from "@react-rehab/missions";
+import {
+  type AppCopy,
+  getMissionBundle,
+  type Locale
+} from "@react-rehab/missions";
 import { useEffect, useMemo, useState } from "react";
 import { ExerciseLocale } from "./missions/exerciseLocale";
 import { getMissions } from "./missions/registry";
@@ -215,7 +219,11 @@ export default function App() {
                 <code>{selectedMission.targetFile}</code>
               </InfoCard>
               <InfoCard title={copy.testCommand}>
-                <code>{selectedMission.testCommand}</code>
+                <TestCommand
+                  key={selectedMission.testCommand}
+                  command={selectedMission.testCommand}
+                  copy={copy}
+                />
               </InfoCard>
             </section>
           </div>
@@ -282,5 +290,42 @@ function InfoCard({
         children
       )}
     </article>
+  );
+}
+
+function TestCommand({ command, copy }: { command: string; copy: AppCopy }) {
+  const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
+
+  async function copyCommand() {
+    try {
+      await navigator.clipboard.writeText(command);
+      setStatus("copied");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  return (
+    <>
+      <div className="copy-command">
+        <code>{command}</code>
+        <button className="copy-button" type="button" onClick={copyCommand}>
+          <span aria-hidden="true">{status === "copied" ? "✓" : "⧉"}</span>
+          {status === "copied" ? copy.commandCopied : copy.copyCommand}
+        </button>
+      </div>
+      <div
+        className={
+          status === "error" ? "copy-status" : "copy-status visually-hidden"
+        }
+        role="status"
+      >
+        {status === "error"
+          ? copy.copyFailed
+          : status === "copied"
+            ? copy.commandCopied
+            : ""}
+      </div>
+    </>
   );
 }

@@ -792,3 +792,53 @@ button {
       border-color 160ms ease;
   }
 }
+
+.copy-command {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.copy-command code {
+  flex: 1;
+  min-width: 0;
+}
+
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  gap: 5px;
+  flex-shrink: 0;
+  min-height: 40px;
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  background: var(--accent-soft);
+  padding: 0 12px;
+  color: var(--accent-deep);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.copy-button:hover {
+  border-color: var(--accent);
+}
+
+.copy-status {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
