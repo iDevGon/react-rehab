@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useExerciseText } from "../exerciseLocale";
 
 const projects = [
   "Deck Builder",
@@ -27,15 +28,18 @@ function expensiveFilter(query: string) {
 }
 
 export default function Exercise() {
+  const text = useExerciseText();
   const [dense, setDense] = useState(false);
   const [query, setQuery] = useState("");
   const visibleProjects = expensiveFilter(query);
 
   return (
     <section aria-labelledby="performance-title">
-      <h2 id="performance-title">Project Search</h2>
+      <h2 id="performance-title">{text("Project Search", "프로젝트 필터")}</h2>
 
-      <label htmlFor="project-filter">Filter projects</label>
+      <label htmlFor="project-filter">
+        {text("Filter projects", "프로젝트 검색")}
+      </label>
       <input
         id="project-filter"
         onChange={(event) => setQuery(event.target.value)}
@@ -44,15 +48,18 @@ export default function Exercise() {
       />
 
       <button onClick={() => setDense((current) => !current)} type="button">
-        Toggle density
+        {text("Toggle density", "밀도 전환")}
       </button>
 
-      <p>Density: {dense ? "Compact" : "Comfortable"}</p>
-      <p role="status" aria-label="Calculation runs">
+      <p>
+        {text("Density: ", "밀도: ")}
+        {dense ? text("Compact", "좁게") : text("Comfortable", "여유롭게")}
+      </p>
+      <p role="status" aria-label={text("Calculation runs", "계산 횟수")}>
         {calculationRuns}
       </p>
 
-      <ul aria-label="Projects">
+      <ul aria-label={text("Projects", "프로젝트 목록")}>
         {visibleProjects.map((project) => (
           <li key={project}>{project}</li>
         ))}

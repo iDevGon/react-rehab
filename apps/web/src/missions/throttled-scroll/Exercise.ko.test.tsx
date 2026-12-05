@@ -1,5 +1,6 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { renderKorean as render } from "../../test/renderKorean";
 import Exercise from "./Exercise";
 
 beforeEach(() => vi.useFakeTimers());

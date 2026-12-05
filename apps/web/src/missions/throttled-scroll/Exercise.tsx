@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useExerciseText } from "../exerciseLocale";
 
 const chapters = Array.from(
   { length: 30 },
@@ -6,21 +7,32 @@ const chapters = Array.from(
 );
 
 export default function Exercise() {
+  const text = useExerciseText();
   const [progress, setProgress] = useState(0);
   const [updates, setUpdates] = useState(0);
 
   return (
     <section aria-labelledby="scroll-title">
-      <h2 id="scroll-title">Reading Progress</h2>
+      <h2 id="scroll-title">{text("Reading Progress", "읽기 진행률")}</h2>
       <p>
-        Progress: <output aria-label="Scroll progress">{progress}%</output>
+        {text("Progress: ", "진행률: ")}
+        <output aria-label={text("Scroll progress", "스크롤 진행률")}>
+          {progress}%
+        </output>
       </p>
-      <progress aria-label="Reading progress" max={100} value={progress} />
+      <progress
+        aria-label={text("Reading progress", "읽기 진행률")}
+        max={100}
+        value={progress}
+      />
       <p>
-        Updates: <output aria-label="Update count">{updates}</output>
+        {text("Updates: ", "갱신 횟수: ")}
+        <output aria-label={text("Update count", "갱신 횟수")}>
+          {updates}
+        </output>
       </p>
       <section
-        aria-label="Scrollable article"
+        aria-label={text("Scrollable article", "스크롤 문서")}
         // biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users must be able to scroll the article.
         tabIndex={0}
         style={{
@@ -41,8 +53,11 @@ export default function Exercise() {
       >
         {chapters.map((chapter) => (
           <p key={chapter}>
-            {chapter}: Scroll through the article to measure how often progress
-            updates.
+            {text(chapter, chapter.replace("Chapter", "챕터"))}:{" "}
+            {text(
+              "Scroll through the article to measure how often progress updates.",
+              "문서를 스크롤하며 진행률이 얼마나 자주 갱신되는지 확인하세요."
+            )}
           </p>
         ))}
       </section>

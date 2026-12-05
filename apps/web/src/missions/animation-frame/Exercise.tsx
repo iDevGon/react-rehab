@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
+import { useExerciseText } from "../exerciseLocale";
 
 export default function Exercise() {
+  const text = useExerciseText();
   const dragging = useRef(false);
   const origin = useRef({ x: 0, y: 0 });
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -8,18 +10,21 @@ export default function Exercise() {
 
   return (
     <section aria-labelledby="frame-title">
-      <h2 id="frame-title">Drag Preview</h2>
+      <h2 id="frame-title">{text("Drag Preview", "드래그 미리보기")}</h2>
       <p>
-        Position:{" "}
-        <output aria-label="Position">
+        {text("Position:", "위치:")}{" "}
+        <output aria-label={text("Position", "위치")}>
           {position.x}, {position.y}
         </output>
       </p>
       <p>
-        Updates: <output aria-label="Update count">{updates}</output>
+        {text("Updates: ", "갱신 횟수: ")}
+        <output aria-label={text("Update count", "갱신 횟수")}>
+          {updates}
+        </output>
       </p>
       <div
-        aria-label="Drag surface"
+        aria-label={text("Drag surface", "드래그 영역")}
         role="application"
         style={{
           position: "relative",
@@ -64,7 +69,7 @@ export default function Exercise() {
             userSelect: "none"
           }}
         >
-          Drag me
+          {text("Drag me", "드래그하세요")}
         </div>
       </div>
     </section>

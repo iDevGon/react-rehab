@@ -1,5 +1,6 @@
 import { getMissionBundle, type Locale } from "@react-rehab/missions";
 import { useEffect, useMemo, useState } from "react";
+import { ExerciseLocale } from "./missions/exerciseLocale";
 import { getMissions } from "./missions/registry";
 
 export default function App() {
@@ -247,7 +248,9 @@ export default function App() {
                 <h3 id="preview-title">{copy.exerciseSurface}</h3>
               </div>
               <div className="exercise-surface">
-                <Exercise />
+                <ExerciseLocale.Provider value={locale}>
+                  <Exercise />
+                </ExerciseLocale.Provider>
               </div>
             </section>
           </div>

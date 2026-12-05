@@ -1,6 +1,7 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { useDeferredValue, useTransition } from "react";
 import { expect, test, vi } from "vitest";
+import { renderKorean as render } from "../../test/renderKorean";
 import Exercise from "./Exercise";
 
 const { startTransitionSpy } = vi.hoisted(() => ({

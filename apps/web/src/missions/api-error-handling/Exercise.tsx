@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useExerciseText } from "../exerciseLocale";
 
 type Profile = {
   email: string;
@@ -18,6 +19,7 @@ async function requestProfile(shouldFail: boolean): Promise<Profile> {
 }
 
 export default function Exercise() {
+  const text = useExerciseText();
   const [shouldFail, setShouldFail] = useState(false);
 
   function loadProfile() {
@@ -26,7 +28,7 @@ export default function Exercise() {
 
   return (
     <section aria-labelledby="api-title">
-      <h2 id="api-title">Profile Loader</h2>
+      <h2 id="api-title">{text("Profile Loader", "프로필 불러오기")}</h2>
 
       <label>
         <input
@@ -34,19 +36,21 @@ export default function Exercise() {
           onChange={(event) => setShouldFail(event.target.checked)}
           type="checkbox"
         />
-        Make next request fail
+        {text("Make next request fail", "다음 요청 실패시키기")}
       </label>
 
       <div>
         <button onClick={loadProfile} type="button">
-          Load profile
+          {text("Load profile", "프로필 불러오기")}
         </button>
         <button onClick={loadProfile} type="button">
-          Retry
+          {text("Retry", "재시도")}
         </button>
       </div>
 
-      <p role="status">No profile loaded.</p>
+      <p role="status">
+        {text("No profile loaded.", "아직 불러온 프로필이 없습니다.")}
+      </p>
     </section>
   );
 }

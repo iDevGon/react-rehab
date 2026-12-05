@@ -1,4 +1,4 @@
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import App from "./App";
@@ -83,6 +83,90 @@ describe("미션 러너", () => {
     render(<App />);
     expect(
       screen.getByRole("heading", { name: "Mission Runner" })
+    ).toBeInTheDocument();
+  });
+  test.each([
+    [
+      "filterable-list",
+      "여행용 상품 목록",
+      "Trip Inventory",
+      "상품 검색",
+      "Search items"
+    ],
+    [
+      "validated-modal-form",
+      "팀 연락처",
+      "Team Contacts",
+      "연락처 추가",
+      "Add contact"
+    ],
+    [
+      "derived-state",
+      "카페 장바구니",
+      "Cafe Cart",
+      "장바구니 상품",
+      "Cart items"
+    ],
+    [
+      "api-error-handling",
+      "프로필 불러오기",
+      "Profile Loader",
+      "재시도",
+      "Retry"
+    ],
+    ["crud-board", "작업 보드", "Practice Board", "카드 추가", "Add card"],
+    [
+      "performance-pass",
+      "프로젝트 필터",
+      "Project Search",
+      "밀도 전환",
+      "Toggle density"
+    ],
+    [
+      "debounced-search",
+      "프로젝트 찾기",
+      "Project Finder",
+      "요청 횟수",
+      "Request count"
+    ],
+    [
+      "throttled-scroll",
+      "읽기 진행률",
+      "Reading Progress",
+      "스크롤 진행률",
+      "Scroll progress"
+    ],
+    [
+      "animation-frame",
+      "드래그 미리보기",
+      "Drag Preview",
+      "드래그 영역",
+      "Drag surface"
+    ],
+    [
+      "concurrent-rendering",
+      "큰 목록 검색",
+      "Large Catalog",
+      "렌더링 상태",
+      "Render status"
+    ]
+  ])("%s의 연습 화면이 선택한 언어를 사용한다", async (id, korean, english, koreanLabel, englishLabel) => {
+    history.replaceState(null, "", `/missions/${id}`);
+    const user = userEvent.setup();
+    render(<App />);
+    const preview = within(screen.getByRole("region", { name: "연습 화면" }));
+    expect(preview.getByRole("heading", { name: korean })).toBeInTheDocument();
+    expect(
+      preview.queryByRole("heading", { name: english })
+    ).not.toBeInTheDocument();
+    expect(
+      preview.queryByLabelText(koreanLabel) ?? preview.queryByText(koreanLabel)
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "English" }));
+    expect(preview.getByRole("heading", { name: english })).toBeInTheDocument();
+    expect(
+      preview.queryByLabelText(englishLabel) ??
+        preview.queryByText(englishLabel)
     ).toBeInTheDocument();
   });
 });

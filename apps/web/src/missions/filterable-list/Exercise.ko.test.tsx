@@ -1,6 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
+import { renderKorean as render } from "../../test/renderKorean";
 import Exercise from "./Exercise";
 
 describe("filterable-list 미션", () => {
